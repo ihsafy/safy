@@ -23,15 +23,30 @@ export default function SiteHeader() {
   }, [menuOpen])
 
   useEffect(() => {
+    if (!menuOpen) return undefined
+    const onResize = () => {
+      if (window.innerWidth > 1023) setMenuOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [menuOpen])
+
+  useEffect(() => {
     const nav = navRef.current
     const indicator = indicatorRef.current
-    const activeLink = linkRefs.current[activeId]
-    if (!nav || !indicator || !activeLink) return
-    const navRect = nav.getBoundingClientRect()
-    const linkRect = activeLink.getBoundingClientRect()
-    indicator.style.setProperty('--nav-x', `${linkRect.left - navRect.left}px`)
-    indicator.style.setProperty('--nav-w', `${linkRect.width}px`)
-    indicator.classList.add('is-visible')
+    if (!nav || !indicator) return undefined
+    const updateIndicator = () => {
+      const activeLink = linkRefs.current[activeId]
+      if (!activeLink || getComputedStyle(nav).display === 'none') return
+      const navRect = nav.getBoundingClientRect()
+      const linkRect = activeLink.getBoundingClientRect()
+      indicator.style.setProperty('--nav-x', `${linkRect.left - navRect.left}px`)
+      indicator.style.setProperty('--nav-w', `${linkRect.width}px`)
+      indicator.classList.add('is-visible')
+    }
+    updateIndicator()
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
   }, [activeId])
 
   useEffect(() => {
@@ -68,7 +83,12 @@ export default function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="nav-pill">
-        <a className="wordmark" href="#top" aria-label={`${identity.name}, back to top`}>
+        <a
+          className="wordmark"
+          href="#top"
+          aria-label={`${identity.name}, back to top`}
+          onClick={() => setMenuOpen(false)}
+        >
           {identity.shortName}
         </a>
 
@@ -130,6 +150,7 @@ export default function SiteHeader() {
               key={item.id}
               tabIndex={menuOpen ? 0 : -1}
               className={activeId === item.id ? 'is-current' : undefined}
+              aria-current={activeId === item.id ? 'true' : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}

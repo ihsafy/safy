@@ -149,14 +149,15 @@ export function usePointerEffects() {
     }
 
     const onPointerMove = (event) => {
+      if (!finePointer) return
       pointerX = event.clientX
       pointerY = event.clientY
       const interactive = event.target.closest?.('a, button, [data-magnetic], [data-tilt]')
       document.body.classList.toggle('cursor-hover', Boolean(interactive))
     }
 
-    const magneticTargets = [...document.querySelectorAll('[data-magnetic]')]
-    const tiltTargets = [...document.querySelectorAll('[data-tilt]')]
+    const magneticTargets = finePointer ? [...document.querySelectorAll('[data-magnetic]')] : []
+    const tiltTargets = finePointer ? [...document.querySelectorAll('[data-tilt]')] : []
 
     const onMagneticMove = (event) => {
       const el = event.currentTarget
