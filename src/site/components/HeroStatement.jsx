@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon.jsx'
-import { contact, hero, identity, researchInterests } from '../../data/siteContent.js'
+import { contact, hero, identity } from '../../data/siteContent.js'
 
 function SplitText({ text, highlight }) {
   const words = text.split(' ')
@@ -81,21 +81,20 @@ export default function HeroStatement() {
           </div>
         </div>
 
-        <div className="hero__visual">
-          <div className="hero-photo-frame" data-reveal>
-            <span className="hero-tag hero-tag--one">{researchInterests[0]}</span>
-            <figure className="hero-photo">
-              <img
-                src={identity.photo.src}
-                alt={identity.photo.alt}
-                width={identity.photo.width}
-                height={identity.photo.height}
-                fetchPriority="high"
-              />
-            </figure>
-            <span className="hero-tag hero-tag--two">Medical AI</span>
+          <div className="hero__visual">
+            <div className="hero-photo-frame" data-reveal>
+              <figure className="hero-photo">
+                <img
+                  src={identity.photo.src}
+                  alt={identity.photo.alt}
+                  width={identity.photo.width}
+                  height={identity.photo.height}
+                  fetchPriority="high"
+                />
+              </figure>
+            </div>
           </div>
-        </div>
+
       </div>
       <a className="scroll-hint" href="#work">
         <span className="scroll-hint__dot" aria-hidden="true" />

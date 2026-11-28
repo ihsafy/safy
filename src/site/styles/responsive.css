@@ -9,46 +9,52 @@
       display: inline-flex;
     }
 
+    .menu-overlay {
+      display: block;
+    }
+
     .nav-pill {
       justify-content: space-between;
     }
   }
 
-  @media (max-width: 767px) {
-    html {
-      scroll-padding-top: 88px;
+  @media (max-width: 1023px) {
+    .experience-entry {
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--s4);
     }
 
-    .site-header {
-      top: var(--s3);
+    .education-profile {
+      grid-template-columns: 1fr;
     }
 
-    .nav-pill {
-      min-height: 56px;
+    .education-profile__metadata {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s4);
+      padding-top: var(--s4);
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
     }
 
-    .menu-overlay {
-      display: block;
+    .featured-areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
 
-    .section {
-      padding-block: var(--s6);
-    }
-
+  @media (max-width: 900px) {
     .hero {
-      padding-block: 128px var(--s6);
-      align-items: flex-start;
-      min-height: 100svh;
+      padding-block: 112px var(--s6);
     }
 
     .hero__grid {
       grid-template-columns: 1fr;
-      gap: var(--s5);
+      gap: 28px;
     }
 
     .hero__copy,
     .hero__visual {
-      grid-column: 1;
+      min-width: 0;
     }
 
     .hero__visual {
@@ -56,27 +62,13 @@
       justify-content: flex-start;
     }
 
-    .hero-photo-frame {
-      width: min(72vw, 260px);
+    .hero-name {
+      max-width: 100%;
     }
 
-    .hero-photo,
-    .hero-photo-frame::before {
-      border-radius: var(--radius-lg);
-    }
-
-    .hero-tag {
-      min-height: 32px;
-      padding-inline: 10px;
-      font-size: 10px;
-    }
-
-    .hero-tag--one {
-      left: -4%;
-    }
-
-    .hero-tag--two {
-      right: -4%;
+    .hero-intro {
+      font-size: 16px;
+      line-height: 1.7;
     }
 
     .aurora {
@@ -86,19 +78,38 @@
     }
 
     .scroll-hint {
-      bottom: var(--s3);
+      position: static;
+      margin-top: var(--s4);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .site-header {
+      top: var(--s3);
     }
 
-    .bento-grid,
+    .nav-pill {
+      min-height: 64px;
+    }
+
+    .site-header.is-scrolled .nav-pill {
+      min-height: 60px;
+    }
+
+    .section {
+      padding-block: 56px;
+    }
+
+    .hero {
+      padding-block: 108px 56px;
+    }
+
     .about-grid,
     .thesis-card,
-    .skills-grid,
     .contact-links {
       grid-template-columns: 1fr;
     }
 
-    .project-card,
-    .project-card--featured,
     .about-main,
     .about-facts,
     .thesis-card__main,
@@ -106,13 +117,21 @@
       grid-column: 1;
     }
 
-    .project-card--featured .project-card__body {
+    .work-list {
       grid-template-columns: 1fr;
       gap: var(--s4);
     }
 
-    .project-card__body {
-      padding: var(--s4);
+    .work-entry {
+      gap: var(--s3);
+    }
+
+    .work-entry__preview {
+      max-width: 360px;
+    }
+
+    .work-entry__title {
+      font-size: 21px;
     }
 
     .about-facts {
@@ -132,52 +151,147 @@
       display: none;
     }
 
-    .education-cert {
+    .experience-timeline {
+      gap: var(--s4);
+      padding-left: var(--s4);
+    }
+
+    .experience-entry {
+      grid-template-columns: 1fr;
+      gap: var(--s3);
+      padding-block: var(--s4);
+    }
+
+    .experience-entry__marker {
+      top: calc(var(--s4) + 5px);
+      left: calc(-1 * var(--s4) + 1px);
+    }
+
+    .experience-entry__meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .education-profile {
+      padding: var(--s4);
+    }
+
+    .education-profile__identity {
+      align-items: flex-start;
+    }
+
+    .education-mark {
+      width: 64px;
+      height: 64px;
+      font-size: 16px;
+    }
+
+    .education-profile__metadata {
+      grid-template-columns: 1fr;
+      gap: var(--s3);
+    }
+
+    .education-details {
+      grid-template-columns: 1fr;
+      gap: var(--s4);
+    }
+
+    .education-certificate {
       grid-template-columns: 1fr;
     }
 
-    .education-cert img {
+    .education-certificate img {
       max-width: 260px;
     }
 
-    .contact-email {
-      font-size: var(--email);
-    }
-  }
-
-  @media (max-width: 430px) {
-    .hero-actions,
-    .project-actions {
-      flex-direction: column;
+    .skills-toolbar {
       align-items: stretch;
+      flex-direction: column;
     }
 
-    .hero-actions .btn,
-    .project-actions .btn {
+    .category-tabs {
       width: 100%;
     }
 
+    .skill-search {
+      width: 100%;
+    }
+
+    .skills-panel {
+      min-height: 260px;
+    }
+
+    .skills-panel__head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--s1);
+    }
+  }
+
+  @media (max-width: 640px) {
     .contact-email-row {
       align-items: flex-start;
       flex-direction: column;
     }
 
     .copy-button {
+      width: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .copy-button {
       width: 100%;
+    }
+
+    .featured-areas {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-area {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .experience-entry__role {
+      font-size: 22px;
+    }
+
+    .experience-entry__description {
+      font-size: 14px;
+    }
+
+    .education-mark {
+      width: 56px;
+      height: 56px;
+      font-size: 14px;
+    }
+
+    .education-profile__degree {
+      font-size: 22px;
     }
   }
 
   @media (min-width: 640px) and (max-width: 767px) {
-    .skills-grid,
     .contact-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 220px));
     }
   }
 
   @media (min-width: 768px) {
-    .skills-grid,
     .contact-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 220px));
     }
 
     .thesis-grid {
@@ -186,9 +300,8 @@
   }
 
   @media (min-width: 1024px) {
-    .skills-grid,
     .contact-links {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 220px));
     }
   }
 
@@ -223,6 +336,12 @@
 
     .section-title::after {
       transform: scaleX(1);
+    }
+
+    .experience-entry:hover .experience-entry__status-dot,
+    .education-certificate:hover img,
+    .education-thesis:hover .education-thesis__action svg {
+      transform: none;
     }
 
     .cursor-dot,

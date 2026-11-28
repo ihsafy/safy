@@ -1,26 +1,40 @@
 import { experience } from '../../data/siteContent.js'
-import Icon from './Icon.jsx'
 
 export default function ExperienceRows() {
   return (
     <section className="section experience-section" id="experience" aria-labelledby="experience-title">
       <div className="container">
-        <h2 className="section-title" id="experience-title" data-reveal>
-          Experience
-        </h2>
+        <div className="experience-heading" data-reveal>
+          <h2 className="section-title" id="experience-title">
+            Experience
+          </h2>
+          <p>Professional roles and university service.</p>
+        </div>
 
-        <div className="experience-list">
-          {experience.map((entry) => (
-            <article className="motion-row" data-experience-row key={`${entry.role}-${entry.organization}`} data-reveal data-stagger>
-              <p className="motion-row__meta">{entry.dates}</p>
-              <div>
-                <h3 className="motion-row__title">{entry.role}</h3>
-                <p className="motion-row__text">{entry.organization}</p>
-                <p className="motion-row__text">{entry.description}</p>
+        <div className="experience-timeline">
+          {experience.map((entry, index) => (
+            <article
+              className={`experience-entry${entry.status ? ' is-current' : ''}`}
+              key={`${entry.role}-${entry.organization}`}
+              style={{ '--entry-index': index, '--reveal-delay': `${index * 70}ms` }}
+              data-experience-row
+              data-reveal
+            >
+              <span className="experience-entry__marker" aria-hidden="true" />
+              <div className="experience-entry__meta">
+                <span className="experience-entry__date">{entry.dates}</span>
+                {entry.status && (
+                  <span className="experience-entry__status">
+                    <span className="experience-entry__status-dot" aria-hidden="true" />
+                    {entry.status}
+                  </span>
+                )}
               </div>
-              <span className="motion-row__arrow" aria-hidden="true">
-                <Icon name="arrowUpRight" />
-              </span>
+              <div className="experience-entry__body">
+                <h3 className="experience-entry__role">{entry.role}</h3>
+                <p className="experience-entry__organization">{entry.organization}</p>
+                <p className="experience-entry__description">{entry.description}</p>
+              </div>
             </article>
           ))}
         </div>

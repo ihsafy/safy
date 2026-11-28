@@ -37,14 +37,19 @@
 
 :root {
   --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --hero: clamp(40px, 8vw, 88px);
+  --hero: clamp(44px, 5vw, 76px);
   --section: clamp(30px, 4.5vw, 48px);
   --card-title: clamp(22px, 2vw, 24px);
+  --skill-tile-min: 150px;
   --body: 17px;
   --small: 13px;
-  --email: clamp(22px, 4.2vw, 48px);
-  --container: 1240px;
-  --pad: clamp(20px, 5vw, 64px);
+  --email: clamp(18px, 1.8vw, 24px);
+  --profile-width: 344px;
+  --thumb-width: 420px;
+  --container: 1440px;
+  --gutter: 32px;
+  --header-height: 72px;
+  --scroll-offset: 112px;
   --s1: 4px;
   --s2: 8px;
   --s3: 16px;
@@ -60,4 +65,47 @@
   --dur: 320ms;
   --dur-slow: 640ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --hero: clamp(42px, 11vw, 64px);
+    --profile-width: 304px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+    --scroll-offset: 96px;
+    --profile-width: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 16px;
+    --scroll-offset: 92px;
+    --hero: clamp(42px, 11vw, 56px);
+    --email: clamp(16px, 4.4vw, 19px);
+    --profile-width: 240px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --skill-tile-min: 170px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --skill-tile-min: 190px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --skill-tile-min: 210px;
+  }
 }

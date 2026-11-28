@@ -1,0 +1,63 @@
+import { FiActivity, FiAperture, FiAlertCircle, FiAward, FiBarChart2, FiCheckCircle, FiCloud, FiCode, FiCpu, FiCrosshair, FiDatabase, FiEdit, FiEye, FiFileText, FiFilter, FiGlobe, FiGrid, FiHeart, FiImage, FiLayers, FiLink2, FiMessageSquare, FiMonitor, FiPackage, FiRepeat, FiServer, FiSettings, FiTarget } from 'react-icons/fi'
+import { SiC, SiCplusplus, SiCss, SiGit, SiGithub, SiGoogledocs, SiGooglesheets, SiGoogleslides, SiGooglecolab, SiHtml5, SiJavascript, SiJupyter, SiKaggle, SiLinux, SiMongodb, SiMysql, SiNodedotjs, SiOpenjdk, SiPhp, SiPostgresql, SiPython, SiReact, SiXampp } from 'react-icons/si'
+import { VscVscode } from 'react-icons/vsc'
+
+const icons = {
+  c: SiC,
+  cplusplus: SiCplusplus,
+  java: SiOpenjdk,
+  python: SiPython,
+  php: SiPhp,
+  javascript: SiJavascript,
+  cpu: FiCpu,
+  layers: FiLayers,
+  target: FiTarget,
+  settings: FiSettings,
+  message: FiMessageSquare,
+  filter: FiFilter,
+  eye: FiEye,
+  image: FiImage,
+  heart: FiHeart,
+  aperture: FiAperture,
+  crosshair: FiCrosshair,
+  package: FiPackage,
+  edit: FiEdit,
+  repeat: FiRepeat,
+  html5: SiHtml5,
+  css: SiCss,
+  react: SiReact,
+  nodedotjs: SiNodedotjs,
+  link: FiLink2,
+  database: FiDatabase,
+  mysql: SiMysql,
+  postgresql: SiPostgresql,
+  mongodb: SiMongodb,
+  check: FiCheckCircle,
+  monitor: FiMonitor,
+  award: FiAward,
+  alert: FiAlertCircle,
+  activity: FiActivity,
+  layout: FiGrid,
+  git: SiGit,
+  github: SiGithub,
+  vscode: VscVscode,
+  jupyter: SiJupyter,
+  googlecolab: SiGooglecolab,
+  kaggle: SiKaggle,
+  xampp: SiXampp,
+  linux: SiLinux,
+  server: FiServer,
+  globe: FiGlobe,
+  cloud: FiCloud,
+  file: FiFileText,
+  grid: FiGrid,
+  barchart: FiBarChart2,
+  googledocs: SiGoogledocs,
+  googlesheets: SiGooglesheets,
+  googleslides: SiGoogleslides,
+}
+
+export default function TechIcon({ name, size = 22 }) {
+  const IconComponent = icons[name] ?? FiCode
+  return <IconComponent aria-hidden="true" focusable="false" size={size} />
+}

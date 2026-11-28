@@ -18,7 +18,7 @@
     left: 0;
     right: 0;
     z-index: 200;
-    padding-inline: var(--pad);
+    padding-inline: var(--gutter);
     pointer-events: none;
   }
 
@@ -28,9 +28,9 @@
     align-items: center;
     gap: var(--s3);
     width: min(100%, var(--container));
-    min-height: 64px;
+    min-height: var(--header-height);
     margin-inline: auto;
-    padding: var(--s2) var(--s3);
+    padding: var(--s2) var(--s4);
     border: 1px solid var(--line);
     border-radius: var(--pill);
     background: var(--surface);
@@ -40,8 +40,8 @@
   }
 
   .site-header.is-scrolled .nav-pill {
-    min-height: 56px;
-    padding-inline: var(--s2);
+    min-height: 64px;
+    padding-inline: var(--s3);
     background: color-mix(in srgb, var(--surface) 88%, transparent);
     backdrop-filter: blur(14px);
     border-color: var(--hairline);
@@ -126,7 +126,7 @@
     inset: 0;
     z-index: 190;
     display: none;
-    padding: 112px var(--pad) var(--s6);
+    padding: calc(var(--scroll-offset) + var(--s3)) var(--gutter) var(--s6);
     background: var(--bg);
     opacity: 0;
     visibility: hidden;
@@ -163,10 +163,8 @@
 
   .hero {
     position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 100svh;
-    padding-block: 152px var(--s7);
+    display: block;
+    padding-block: clamp(112px, 12vw, 160px) clamp(64px, 8vw, 96px);
     overflow: hidden;
   }
 
@@ -187,20 +185,19 @@
   .hero__grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
     align-items: center;
-    gap: var(--s4);
-    width: 100%;
+    gap: clamp(40px, 5vw, 80px);
   }
 
   .hero__copy {
-    grid-column: 1 / span 7;
+    min-width: 0;
   }
 
   .hero__visual {
-    grid-column: 8 / span 5;
     display: flex;
     justify-content: flex-end;
+    min-width: 0;
   }
 
   .hero__line {
@@ -213,11 +210,12 @@
   }
 
   .hero-name {
-    max-width: 12ch;
+    max-width: 14ch;
     font-size: var(--hero);
     font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    overflow-wrap: normal;
   }
 
   .hero-name__highlight {
@@ -251,11 +249,11 @@
   }
 
   .hero-intro {
-    max-width: 62ch;
+    max-width: 680px;
     margin-top: var(--s4);
     color: var(--text-2);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.75;
   }
 
   .hero-actions {
@@ -263,6 +261,11 @@
     flex-wrap: wrap;
     gap: var(--s3);
     margin-top: var(--s5);
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    padding-inline: var(--s3);
   }
 
   .hero-socials {
@@ -279,14 +282,14 @@
 
   .hero-photo-frame {
     position: relative;
-    width: min(100%, 420px);
+    width: min(100%, var(--profile-width));
     aspect-ratio: 4 / 5;
   }
 
   .hero-photo-frame::before {
     content: '';
     position: absolute;
-    inset: 8% -6% -6% 8%;
+    inset: 6% 0 0 6%;
     border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), var(--surface-2));
@@ -299,7 +302,7 @@
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     background: var(--surface-2);
   }
 
@@ -307,38 +310,13 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .hero-tag {
-    position: absolute;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--pill);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .hero-tag--one {
-    top: 12%;
-    left: -8%;
-  }
-
-  .hero-tag--two {
-    right: -8%;
-    bottom: 18%;
+    object-position: center;
   }
 
   .scroll-hint {
     position: absolute;
-    left: var(--pad);
-    bottom: var(--s5);
+    left: var(--gutter);
+    bottom: var(--s4);
     display: inline-flex;
     align-items: center;
     min-height: 44px;

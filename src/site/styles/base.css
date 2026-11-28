@@ -7,7 +7,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 112px;
+    scroll-padding-top: var(--scroll-offset);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -86,18 +86,22 @@
   }
 
   .container {
-    width: min(calc(100% - (var(--pad) * 2)), var(--container));
+    width: min(calc(100% - (var(--gutter) * 2)), var(--container));
     margin-inline: auto;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--scroll-offset);
   }
 
   .section {
     position: relative;
-    padding-block: clamp(var(--s7), 10vw, var(--s8));
+    padding-block: clamp(var(--s6), 7vw, var(--s7));
   }
 
   .section-title {
     position: relative;
-    margin-bottom: var(--s6);
+    margin-bottom: clamp(var(--s5), 4vw, var(--s6));
     font-size: var(--section);
     font-weight: 600;
     line-height: 1.1;
@@ -264,7 +268,7 @@
   .skip-link {
     position: fixed;
     top: -80px;
-    left: var(--pad);
+    left: var(--gutter);
     z-index: 10000;
     padding: var(--s2) var(--s3);
     border-radius: var(--pill);
