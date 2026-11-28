@@ -1,0 +1,131 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--body);
+    font-weight: 400;
+    line-height: var(--body-leading);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--duration) ease, opacity var(--duration) ease;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .container {
+    width: min(calc(100% - (var(--pad) * 2)), var(--container));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(var(--s7), 10vw, var(--s8));
+  }
+
+  .section-title {
+    margin-bottom: var(--s6);
+    font-size: var(--section-title);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .eyebrow {
+    color: var(--text-2);
+    font-size: var(--small);
+    font-weight: 500;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -80px;
+    left: var(--pad);
+    z-index: 200;
+    padding: var(--s2) var(--s3);
+    background: var(--text);
+    color: var(--bg);
+    font-size: var(--small);
+  }
+
+  .skip-link:focus {
+    top: var(--s3);
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--duration) ease, transform var(--duration) ease;
+  }
+
+  html.reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}

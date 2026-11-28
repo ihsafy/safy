@@ -1,0 +1,125 @@
+@layer layout {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    background: var(--bg);
+    transition: border-color var(--duration) ease;
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    min-height: 72px;
+  }
+
+  .wordmark {
+    font-size: var(--small);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+  }
+
+  .header-nav a {
+    display: block;
+    padding: var(--s2) 0;
+    font-size: var(--small);
+    border-bottom: 1px solid transparent;
+  }
+
+  .header-nav a.is-current {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .menu-toggle {
+    display: none;
+    min-height: 44px;
+    padding: var(--s2) var(--s3);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: var(--small);
+  }
+
+  .menu-overlay {
+    display: none;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: var(--s7) var(--s8);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__line {
+    color: var(--text-2);
+    font-size: var(--small);
+  }
+
+  .hero__name {
+    margin-top: var(--s4);
+    max-width: 14ch;
+    font-size: var(--hero-name);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__intro {
+    margin-top: var(--s4);
+    max-width: 62ch;
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    margin-top: var(--s5);
+    font-size: var(--small);
+    font-weight: 500;
+  }
+
+  .hero__links a {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: var(--s1);
+  }
+
+  .hero__links a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .hero-photo {
+    width: 104px;
+    height: 104px;
+    margin-top: var(--s6);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

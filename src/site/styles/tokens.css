@@ -1,0 +1,29 @@
+:root {
+  --bg: #FAFAF8;
+  --text: #111111;
+  --text-2: #6B6B6B;
+  --line: #E7E7E4;
+  --accent: #2540C8;
+
+  --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --body: 17px;
+  --body-leading: 1.65;
+  --small: 14px;
+  --section-title: clamp(28px, 2.4vw, 32px);
+  --hero-name: clamp(36px, 6vw, 64px);
+
+  --container: 1200px;
+  --pad: clamp(20px, 5vw, 64px);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 40px;
+  --s6: 64px;
+  --s7: 96px;
+  --s8: 144px;
+
+  --radius: 2px;
+  --duration: 180ms;
+}
