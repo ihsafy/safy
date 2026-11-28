@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { identity, navigation } from '../../data/siteContent.js'
+import Icon from './Icon.jsx'
+import { contact, identity, navigation } from '../../data/siteContent.js'
 import { useActiveSection, useScrolled } from '../hooks/usePageBehaviour.js'
+import { useTheme } from '../hooks/useTheme.js'
 
 const sectionIds = navigation.map((item) => item.id)
 
@@ -8,13 +10,29 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef(null)
   const overlayRef = useRef(null)
+  const navRef = useRef(null)
+  const indicatorRef = useRef(null)
+  const linkRefs = useRef({})
   const activeId = useActiveSection(sectionIds)
-  const scrolled = useScrolled()
+  const scrolled = useScrolled(12)
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', menuOpen)
     return () => document.body.classList.remove('menu-open')
   }, [menuOpen])
+
+  useEffect(() => {
+    const nav = navRef.current
+    const indicator = indicatorRef.current
+    const activeLink = linkRefs.current[activeId]
+    if (!nav || !indicator || !activeLink) return
+    const navRect = nav.getBoundingClientRect()
+    const linkRect = activeLink.getBoundingClientRect()
+    indicator.style.setProperty('--nav-x', `${linkRect.left - navRect.left}px`)
+    indicator.style.setProperty('--nav-w', `${linkRect.width}px`)
+    indicator.classList.add('is-visible')
+  }, [activeId])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -49,37 +67,54 @@ export default function SiteHeader() {
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <div className="container site-header__inner">
+      <div className="nav-pill">
         <a className="wordmark" href="#top" aria-label={`${identity.name}, back to top`}>
-          {identity.name}
+          {identity.shortName}
         </a>
 
-        <nav className="header-nav" aria-label="Primary">
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className={activeId === item.id ? 'is-current' : undefined}
-                  aria-current={activeId === item.id ? 'true' : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav className="nav-links" aria-label="Primary" ref={navRef}>
+          <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
+          {navigation.map((item) => (
+            <a
+              href={`#${item.id}`}
+              key={item.id}
+              ref={(node) => {
+                linkRefs.current[item.id] = node
+              }}
+              className={activeId === item.id ? 'is-current' : undefined}
+              aria-current={activeId === item.id ? 'true' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          ref={toggleRef}
-          aria-expanded={menuOpen}
-          aria-controls="menu-overlay"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? 'Close' : 'Menu'}
-        </button>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          </button>
+          {contact.cv && (
+            <a className="btn btn-secondary" href={contact.cv} target="_blank" rel="noopener noreferrer">
+              Download CV
+            </a>
+          )}
+          <button
+            type="button"
+            className="icon-btn menu-toggle"
+            ref={toggleRef}
+            aria-expanded={menuOpen}
+            aria-controls="menu-overlay"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
+          </button>
+        </div>
       </div>
 
       <div
@@ -89,20 +124,17 @@ export default function SiteHeader() {
         aria-hidden={!menuOpen}
       >
         <nav aria-label="Mobile">
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  tabIndex={menuOpen ? 0 : -1}
-                  className={activeId === item.id ? 'is-current' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {navigation.map((item) => (
+            <a
+              href={`#${item.id}`}
+              key={item.id}
+              tabIndex={menuOpen ? 0 : -1}
+              className={activeId === item.id ? 'is-current' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>

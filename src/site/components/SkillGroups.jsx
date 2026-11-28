@@ -7,12 +7,16 @@ export default function SkillGroups() {
         <h2 className="section-title" id="skills-title" data-reveal>
           Skills
         </h2>
-        <div className="skill-groups">
+        <div className="skills-grid">
           {skills.map((group) => (
-            <div className="skill-group" key={group.label} data-reveal>
+            <article className="skill-group" key={group.label} data-reveal data-stagger>
               <h3>{group.label}</h3>
-              <p>{group.items.join(', ')}</p>
-            </div>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>

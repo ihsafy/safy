@@ -1,4 +1,5 @@
 import { experience } from '../../data/siteContent.js'
+import Icon from './Icon.jsx'
 
 export default function ExperienceRows() {
   return (
@@ -10,13 +11,16 @@ export default function ExperienceRows() {
 
         <div className="experience-list">
           {experience.map((entry) => (
-            <article className="experience-row" data-experience-row key={`${entry.role}-${entry.organization}`} data-reveal>
-              <p className="experience-row__date">{entry.dates}</p>
+            <article className="motion-row" data-experience-row key={`${entry.role}-${entry.organization}`} data-reveal data-stagger>
+              <p className="motion-row__meta">{entry.dates}</p>
               <div>
-                <h3>{entry.role}</h3>
-                <p className="experience-row__org">{entry.organization}</p>
-                <p className="experience-row__text">{entry.description}</p>
+                <h3 className="motion-row__title">{entry.role}</h3>
+                <p className="motion-row__text">{entry.organization}</p>
+                <p className="motion-row__text">{entry.description}</p>
               </div>
+              <span className="motion-row__arrow" aria-hidden="true">
+                <Icon name="arrowUpRight" />
+              </span>
             </article>
           ))}
         </div>

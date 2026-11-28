@@ -20,10 +20,12 @@ export const navigation = [
   { id: 'research', label: 'Research' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const hero = {
+  roles: ['Software Engineer', 'Machine Learning', 'Computer Vision'],
   intro:
     'I am a Computer Science graduate from East West University and currently work as a Software Engineer at Logic Software Limited. I build web applications and work with machine learning and computer vision. My research focus is medical image analysis, explainable AI, and large language models.',
 }
@@ -46,6 +48,7 @@ export const projects = [
     title: 'Factory Traffic Management System',
     description:
       'A web application for managing factory vehicle traffic, including entry and exit activity, gates, drivers, and traffic records.',
+    category: 'Web',
     tech: ['Web Application', 'Traffic Records', 'Deployed on Vercel'],
     github: 'https://github.com/ihsafy/factory-traffic-management-system',
     live: 'https://factory-traffic-management-system-delta.vercel.app/',
@@ -60,14 +63,15 @@ export const projects = [
     id: 'dental-thesis',
     title: 'Machine Learning Driven Detection of Dental Irregularities in Panoramic Radiographs',
     description: 'Undergraduate thesis in machine learning, computer vision, and medical imaging.',
+    category: 'AI & ML',
     tech: ['Machine Learning', 'Computer Vision', 'Medical Imaging'],
-    anchor: '#research',
   },
   {
     id: 'rora-luxe',
     title: 'RORA Luxe Marketplace',
     description:
       'An e-commerce marketplace platform built with PHP and SQL to manage products, users, and transactions.',
+    category: 'Web',
     tech: ['PHP', 'SQL', 'Web App'],
     github: 'https://github.com/ihsafy/bespoke-e-commerce',
   },
@@ -76,6 +80,7 @@ export const projects = [
     title: 'Book Seekers',
     description:
       'A PHP-based online book discovery and management system built for browsing and cataloguing.',
+    category: 'Web',
     tech: ['PHP', 'Web App'],
     github: 'https://github.com/ihsafy/book_seekers',
   },
@@ -84,6 +89,7 @@ export const projects = [
     title: 'EWU Food Hub',
     description:
       'A campus food ordering and management application built to streamline university food service.',
+    category: 'Web',
     tech: ['HTML/CSS', 'PHP', 'SQL'],
     github: 'https://github.com/ihsafy/EWU-Food-Hub',
   },
@@ -281,6 +287,8 @@ export const contact = {
   links: [
     { label: 'GitHub', href: 'https://github.com/ihsafy' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ihsafy' },
+    { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=QoSXWP4AAAAJ&hl=en' },
+    { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Iqbal-Safy' },
     { label: 'Phone', href: 'tel:+8801724612320' },
     { label: 'WhatsApp', href: 'https://wa.me/8801724612320' },
   ],

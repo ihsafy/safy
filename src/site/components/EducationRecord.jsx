@@ -1,4 +1,5 @@
 import { certification, education } from '../../data/siteContent.js'
+import Icon from './Icon.jsx'
 
 export default function EducationRecord() {
   return (
@@ -8,40 +9,38 @@ export default function EducationRecord() {
           Education
         </h2>
 
-        <article className="education-record" data-reveal>
-          <h3>{education.institution}</h3>
-          <p className="education-record__place">{education.location}</p>
-          <dl className="definition-list">
-            <div>
-              <dt>Degree</dt>
-              <dd>{education.degree}</dd>
-            </div>
-            <div>
-              <dt>Years</dt>
-              <dd>{education.years}</dd>
-            </div>
-            <div>
-              <dt>Thesis</dt>
-              <dd>{education.thesis}</dd>
-            </div>
-          </dl>
+        <article className="motion-row" data-reveal>
+          <p className="motion-row__meta">{education.years}</p>
+          <div>
+            <h3 className="motion-row__title">{education.institution}</h3>
+            <p className="motion-row__text">{education.degree}</p>
+            <p className="motion-row__text">{education.location}</p>
+            <p className="motion-row__text">Thesis: {education.thesis}</p>
+          </div>
+          <span className="motion-row__arrow" aria-hidden="true">
+            <Icon name="graduation" />
+          </span>
         </article>
 
-        <div className="achievement-list" data-reveal>
-          <h3>Certification</h3>
-          <ul>
-            <li>
-              <p className="achievement-list__title">
-                {certification.label} · {certification.title}
-              </p>
-              <p className="achievement-list__meta">{certification.date}</p>
-              <p>{certification.paper}</p>
-              <p className="achievement-list__meta">{certification.contribution}</p>
-              <a href={certification.image} target="_blank" rel="noopener noreferrer">
-                View certificate <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
+        <div className="education-cert surface" data-reveal>
+          <div>
+            <p className="label">Certification</p>
+            <h3 className="project-card__title">{certification.title}</h3>
+            <p className="motion-row__text">{certification.label} · {certification.date}</p>
+            <p className="motion-row__text">{certification.paper}</p>
+            <p className="motion-row__text">{certification.contribution}</p>
+            <a className="link-inline" href={certification.image} target="_blank" rel="noopener noreferrer">
+              View certificate <Icon name="arrowUpRight" />
+            </a>
+          </div>
+          <img
+            src={certification.image}
+            alt={certification.imageAlt}
+            width={certification.width}
+            height={certification.height}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
