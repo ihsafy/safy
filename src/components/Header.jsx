@@ -1,24 +1,19 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { nav, profile } from '../data/content.js'
 import { useStuckHeader } from '../hooks.js'
-
-/* The header's red CTA already links to the Contact section, so the desktop
-   nav list drops its own Contact item to avoid showing two identical actions
-   side by side. The mobile menu keeps the full list (see below), because there
-   the red CTA is hidden and the menu is the only way to reach Contact. */
-const CONTACT_ID = 'contact'
-const desktopNav = nav.filter((item) => item.id !== CONTACT_ID)
 
 export default function Header({ activeSection }) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const stuck = useStuckHeader()
+  const toggleRef = useRef(null)
 
-  // Close the menu on Escape and return focus to the toggle.
   useEffect(() => {
     if (!open) return undefined
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -36,7 +31,7 @@ export default function Header({ activeSection }) {
 
         <nav className="site-nav" aria-label="Sections">
           <ul className="site-nav__list">
-            {desktopNav.map((item, i) => (
+            {nav.map((item, i) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -53,13 +48,10 @@ export default function Header({ activeSection }) {
           </ul>
         </nav>
 
-        <a className="header-cta" href="#contact">
-          Contact
-        </a>
-
         <button
           type="button"
           className="menu-toggle"
+          ref={toggleRef}
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}

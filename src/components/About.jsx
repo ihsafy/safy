@@ -17,6 +17,7 @@ export default function About() {
             <p className="about__lead">{about.lead}</p>
             <div className="about__body">
               <p>{about.body}</p>
+              <p>{about.testing}</p>
               <p>{about.closing}</p>
             </div>
           </div>

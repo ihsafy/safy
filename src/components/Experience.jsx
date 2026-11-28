@@ -1,7 +1,7 @@
 import SecHead from './SecHead.jsx'
-import { education, experience } from '../data/content.js'
+import { experience } from '../data/content.js'
 
-function Entry({ entry }) {
+export function Entry({ entry }) {
   return (
     <li className="tl" data-reveal>
       <div className="tl__when">
@@ -23,27 +23,18 @@ export default function Experience() {
     <section className="band" id="experience" aria-labelledby="experience-title">
       <div className="shell">
         <SecHead
-          index="06"
+          index="02"
           label="Experience"
           id="experience-title"
-          title="Work and education history."
-          deck="Dates and titles exactly as they appear on the record — no inferred joining dates."
+          title="Professional experience."
+          deck="Current role first, followed by previous experience. Dates are shown as recorded."
         />
 
         <div className="experience__block">
-          <h3 className="tl__group-label">Experience</h3>
+          <h3 className="tl__group-label">Employment</h3>
           <ul className="timeline">
             {experience.map((entry) => (
               <Entry entry={entry} key={`${entry.role}-${entry.org}`} />
-            ))}
-          </ul>
-        </div>
-
-        <div className="experience__block">
-          <h3 className="tl__group-label">Education</h3>
-          <ul className="timeline">
-            {education.map((entry) => (
-              <Entry entry={entry} key={entry.role} />
             ))}
           </ul>
         </div>

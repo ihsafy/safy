@@ -4,10 +4,11 @@
 
 export const profile = {
   name: 'Iqbal Hossain Safy',
-  positioning: ['Web Developer', 'Machine Learning', 'Computer Vision', 'App Tester'],
+  positioning: ['Software Engineer', 'Web Developer', 'Machine Learning', 'Computer Vision'],
   intro:
     'I build web applications and intelligent systems, with interests in machine learning and computer vision. I also test applications, evaluate functionality, identify issues, and contribute to better software quality.',
-  role: 'App Tester at Taraa AI Technology',
+  role: 'Software Engineer at Logic Software Limited',
+  currentRoleDates: 'May 2026 – Present',
   location: 'Dhaka, Bangladesh',
   photo: '/assets/images/profile/safy-portrait-600.webp',
   photoAlt: 'Portrait of Iqbal Hossain Safy',
@@ -21,7 +22,7 @@ export const profile = {
   heroImageWidth: 3392,
   heroImageHeight: 1908,
   facts: [
-    { label: 'Now', value: 'App Tester — Taraa AI' },
+    { label: 'Now', value: 'Software Engineer — Logic Software Limited' },
     { label: 'Education', value: 'BSc CSE — East West University' },
     { label: 'Focus', value: 'Web · ML · Computer Vision' },
     { label: 'Status', value: 'Open to opportunities' },
@@ -30,19 +31,23 @@ export const profile = {
 
 export const nav = [
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Projects' },
   { id: 'ai', label: 'AI & Vision' },
   { id: 'research', label: 'Research' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'achievements', label: 'Achievements' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const about = {
   lead:
-    "I'm a Computer Science graduate from East West University, working as an App Tester at Taraa AI Technology — evaluating applications, identifying issues, and supporting software quality and user experience.",
+    "I'm a Computer Science graduate from East West University and currently work as a Software Engineer at Logic Software Limited. My background spans web development, machine learning, computer vision, and application testing.",
   body:
-    'Alongside testing, I build web applications and keep an active research practice in machine learning, computer vision, and interpretable AI — spanning medical image analysis, agricultural applications, and large language models.',
+    'Alongside engineering, I build web applications and keep an active research practice in machine learning, computer vision, and interpretable AI — spanning medical image analysis, agricultural applications, and large language models.',
+  testing:
+    'I have also worked as an App Tester at Taraa AI Technology, evaluating applications, identifying issues, and supporting software quality and user experience.',
   closing:
     'The goal is simple: careful testing, thoughtful engineering, and emerging AI combined into tools that make a real difference — not demos that stay on a screen.',
   details: [
@@ -61,9 +66,9 @@ export const about = {
 // claims — those were never supplied.
 export const skills = [
   {
-    id: 'software',
-    group: 'Software Development',
-    summary: 'Building and shipping applications across web and systems languages.',
+    id: 'languages',
+    group: 'Programming Languages',
+    summary: 'Systems, web, and scripting languages used across coursework and projects.',
     items: [
       { name: 'C', icon: 'c', note: 'Foundational systems programming, memory and pointers.' },
       { name: 'C++', icon: 'cplusplus', note: 'Object-oriented programming and algorithmic problem solving.' },
@@ -71,9 +76,23 @@ export const skills = [
       { name: 'Python', icon: 'python', note: 'Primary language for scripting, data work, and ML pipelines.' },
       { name: 'PHP', icon: 'php', note: 'Server-rendered web applications backed by SQL databases.' },
       { name: 'JavaScript', icon: 'javascript', note: 'Interactive browser behaviour and application logic.', learning: true },
+    ],
+  },
+  {
+    id: 'frontend',
+    group: 'Frontend Development',
+    summary: 'Semantic structure, responsive presentation, and component-driven interfaces.',
+    items: [
       { name: 'HTML', icon: 'html5', note: 'Semantic, accessible document structure.', learning: true },
       { name: 'CSS', icon: 'css', note: 'Responsive layout and visual design systems.', learning: true },
       { name: 'React.js', icon: 'react', note: 'Component-driven interfaces and state handling.', learning: true },
+    ],
+  },
+  {
+    id: 'backend',
+    group: 'Backend & APIs',
+    summary: 'Server-side JavaScript and HTTP interfaces for exchanging application data.',
+    items: [
       { name: 'Node.js', icon: 'nodedotjs', note: 'Server-side JavaScript and tooling.', learning: true },
       { name: 'REST APIs', icon: 'swagger', note: 'Consuming and designing HTTP endpoints for data exchange.', learning: true },
     ],
@@ -91,16 +110,23 @@ export const skills = [
     ],
   },
   {
-    id: 'ai',
-    group: 'AI & Machine Learning',
+    id: 'ml',
+    group: 'Machine Learning & Deep Learning',
     summary: 'Training, evaluating, and interpreting models on real image and tabular data.',
     items: [
       { name: 'Machine Learning', icon: 'scikitlearn', note: 'Supervised and classical models with careful evaluation.' },
       { name: 'Deep Learning', icon: 'tensorflow', note: 'Neural network architectures for vision and tabular tasks.' },
       { name: 'Model Training', icon: 'pytorch', note: 'Running and monitoring training runs to convergence.' },
       { name: 'Model Fine-Tuning', icon: 'keras', note: 'Adapting pretrained models to specific datasets.' },
-      { name: 'Computer Vision', icon: 'opencv', note: 'Extracting meaning from images and medical scans.' },
       { name: 'Large Language Models (LLMs)', note: 'Applying and evaluating LLMs in practical workflows.' },
+    ],
+  },
+  {
+    id: 'vision',
+    group: 'Computer Vision & Imaging',
+    summary: 'Preparing images, extracting features, and interpreting visual models.',
+    items: [
+      { name: 'Computer Vision', icon: 'opencv', note: 'Extracting meaning from images and medical scans.' },
       { name: 'Image Processing', icon: 'numpy', note: 'Preprocessing, segmentation, and feature extraction.' },
       { name: 'Medical Image Analysis', note: 'Dental radiographs, breast tissue, and malaria blood smears.' },
       { name: 'Image Enhancement', note: 'Improving contrast and clarity before analysis.' },
@@ -113,7 +139,7 @@ export const skills = [
   {
     id: 'testing',
     group: 'Software Testing & QA',
-    summary: 'Current professional practice — verifying that software behaves as intended.',
+    summary: 'Professional practice — verifying that software behaves as intended.',
     items: [
       { name: 'Software Testing', icon: 'postman', note: 'Systematic verification of application behaviour.' },
       { name: 'Application Testing', note: 'Evaluating applications end to end before release.' },
@@ -162,6 +188,7 @@ export const projects = [
     id: 'factory-traffic',
     featured: true,
     index: '01',
+    category: 'Web application',
     title: 'Factory Traffic Management System',
     description:
       'A web application for managing factory vehicle traffic, including entry and exit activity, gates, drivers, and traffic records.',
@@ -175,11 +202,13 @@ export const projects = [
   {
     id: 'dental-thesis',
     index: '02',
+    kind: 'Undergraduate thesis',
     title:
       'Machine Learning Driven Detection of Dental Irregularities in Panoramic Radiographs',
     description:
-      'My undergraduate thesis exploring machine learning and computer vision techniques for detecting dental irregularities in panoramic dental X-rays.',
+      'My undergraduate thesis in machine learning and computer vision, presented in full under Research.',
     stack: ['Machine Learning', 'Computer Vision', 'Medical Imaging'],
+    anchor: '#research',
   },
   {
     id: 'rora-luxe',
@@ -340,11 +369,11 @@ export const thesis = {
 
 export const experience = [
   {
-    dates: 'Present',
+    dates: 'May 2026 – Present',
     current: true,
-    role: 'App Tester',
-    org: 'Taraa AI Technology',
-    text: 'Testing applications to evaluate functionality, identify issues, and help improve application quality and user experience.',
+    role: 'Software Engineer',
+    org: 'Logic Software Limited',
+    text: 'I am currently working as a Software Engineer at Logic Software Limited.',
   },
   {
     dates: 'May – Aug 2026',
@@ -354,7 +383,7 @@ export const experience = [
     text: 'Completed a four-month internship focused on software testing, quality assurance, and evaluating application functionality. Developed practical experience in identifying issues, checking expected behavior, and supporting software quality.',
   },
   {
-    dates: '2025 — 2026',
+    dates: '2025 – 2026',
     role: 'Volunteer Coordinator',
     org: 'East West University Science Club',
     text: 'Coordinating volunteers and events to keep a student-led science community active and organised.',
@@ -363,7 +392,7 @@ export const experience = [
 
 export const education = [
   {
-    dates: '2022 — 2026',
+    dates: '2022 – 2026',
     role: 'BSc in Computer Science & Engineering',
     org: 'East West University',
     text: 'Thesis: Machine Learning Driven Detection of Dental Irregularities in Panoramic Radiographs',
@@ -398,7 +427,7 @@ export const socials = [
 export const researchProfiles = [
   {
     label: 'Google Scholar',
-    href: 'https://scholar.google.com/citations?user=QoSXWP4AAAAJ&hl=en&authuser=4',
+    href: 'https://scholar.google.com/citations?user=QoSXWP4AAAAJ&hl=en',
     icon: 'googlescholar',
     note: 'Citations and publication record',
   },

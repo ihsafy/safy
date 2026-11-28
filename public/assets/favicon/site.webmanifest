@@ -1,14 +1,14 @@
 {
-  "name": "Iqbal Hossain Safy \u2014 Web Developer, Machine Learning & App Tester",
+  "name": "Iqbal Hossain Safy \u2014 Software Engineer & AI Research",
   "short_name": "Iqbal Safy",
-  "description": "Portfolio of Iqbal Hossain Safy \u2014 Web Developer, Machine Learning & Computer Vision, and App Tester at Taraa AI Technology.",
+  "description": "Portfolio of Iqbal Hossain Safy \u2014 Software Engineer, web developer, and researcher in machine learning and computer vision.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0e14",
-  "theme_color": "#0b0e14",
+  "background_color": "#11161f",
+  "theme_color": "#11161f",
   "icons": [
     {
       "src": "icon-192.png",

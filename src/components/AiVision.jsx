@@ -8,7 +8,7 @@ export default function AiVision() {
     <section className="band" id="ai" aria-labelledby="ai-title">
       <div className="shell">
         <SecHead
-          index="04"
+          index="06"
           label="AI & Vision"
           id="ai-title"
           title="Where machine learning meets pixels."

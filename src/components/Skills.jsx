@@ -67,7 +67,7 @@ export default function Skills() {
     <section className="band" id="skills" aria-labelledby="skills-title">
       <div className="shell">
         <SecHead
-          index="02"
+          index="04"
           label="Skills"
           id="skills-title"
           title="A working map of what I build with."
@@ -137,13 +137,8 @@ export default function Skills() {
               <ul className="icon-strip" aria-label={`${active.group} technologies`}>
                 {active.items
                   .filter((item) => hasIcon(item.icon))
-                  .map((item, i) => (
-                    <li
-                      className="icon-chip"
-                      key={item.name}
-                      style={{ '--i': i }}
-                      title={item.name}
-                    >
+                  .map((item) => (
+                    <li className="icon-chip" key={item.name} title={item.name}>
                       <TechIcon slug={item.icon} size={26} />
                       <span className="icon-chip__name">{item.name}</span>
                     </li>

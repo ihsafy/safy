@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { certificate } from '../data/content.js'
 
 /**
@@ -15,7 +15,6 @@ import { certificate } from '../data/content.js'
 export default function CertificateModal({ open, onClose }) {
   const frameRef = useRef(null)
   const closeRef = useRef(null)
-  const [loaded, setLoaded] = useState(false)
 
   // Focus the close button when opened; restore focus on close.
   useEffect(() => {
@@ -25,7 +24,6 @@ export default function CertificateModal({ open, onClose }) {
       document.activeElement instanceof HTMLElement && document.activeElement !== document.body
         ? document.activeElement
         : document.querySelector('.award__zoom')
-    setLoaded(false)
     // Move focus into the dialog on the next frame.
     const raf = window.requestAnimationFrame(() => closeRef.current?.focus())
     return () => {
@@ -91,8 +89,8 @@ export default function CertificateModal({ open, onClose }) {
           className="lightbox__img"
           src={certificate.image}
           alt={certificate.imageAlt}
-          onLoad={() => setLoaded(true)}
-          style={{ opacity: loaded ? 1 : 0, transition: 'opacity 300ms ease' }}
+          width="1080"
+          height="883"
         />
         <div className="lightbox__bar">
           <span>

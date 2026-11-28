@@ -1,84 +1,36 @@
-import { useState } from 'react'
 import SecHead from './SecHead.jsx'
-import CertificateModal from './CertificateModal.jsx'
 import ResearchProfiles from './ResearchProfiles.jsx'
-import { research, certificate } from '../data/content.js'
+import { research, thesis } from '../data/content.js'
 
-/**
- * Research — two clearly separated blocks:
- *
- *   1. Recognition: the ICIDA 2025 Certificate of Presentation with a small,
- *      readable preview and an accessible full-size viewer.
- *   2. Publications: the ruled bibliography of papers and datasets.
- *
- * The certificate is the SAME paper as research entry 01, so it is presented
- * here as the conference record of that work — not as a separate publication.
- */
 export default function Research() {
-  const [open, setOpen] = useState(false)
-
   return (
     <section className="band" id="research" aria-labelledby="research-title">
       <div className="shell">
         <SecHead
-          index="05"
+          index="07"
           label="Research"
-          title="Presented work, papers, and datasets."
+          id="research-title"
+          title="Papers, datasets, and thesis."
           deck="Publication status exactly as reported — nothing added, nothing inflated."
         />
 
-        {/* ---- Recognition: ICIDA 2025 certificate ---- */}
-        <article className="award" data-reveal>
-          <div className="award__media">
-            <img
-              src={certificate.image}
-              alt={certificate.imageAlt}
-              width="1080"
-              height="883"
-              decoding="async"
-            />
-            <button
-              type="button"
-              className="award__zoom"
-              onClick={() => setOpen(true)}
-            >
-              View Certificate
-              <span aria-hidden="true">⤢</span>
-            </button>
+        <aside className="panel thesis" aria-labelledby="thesis-title" data-reveal>
+          <div className="panel__head">
+            <span id="thesis-title">Undergraduate Thesis</span>
+            <span>{thesis.period}</span>
           </div>
-
-          <div className="award__body">
-            <span className="award__flag">{certificate.label}</span>
-            <p className="award__paper">Presented paper: {certificate.paperTitle}</p>
-            <p className="award__text">{certificate.description}</p>
-
-            <dl className="award__facts">
-              <div className="facts__row">
-                <dt className="facts__k">Conference</dt>
-                <dd className="facts__v">
-                  4th International Conference on Innovations in Data Analytics
-                  (ICIDA 2025)
-                </dd>
-              </div>
-              <div className="facts__row">
-                <dt className="facts__k">Dates</dt>
-                <dd className="facts__v">{certificate.dates}</dd>
-              </div>
-              <div className="facts__row">
-                <dt className="facts__k">Contribution</dt>
-                <dd className="facts__v">{certificate.contribution}</dd>
-              </div>
-              <div className="facts__row">
-                <dt className="facts__k">Contributors</dt>
-                <dd className="facts__v award__people">
-                  {certificate.contributors.join(', ')}
-                </dd>
-              </div>
-            </dl>
+          <div className="thesis__body">
+            <h3 className="thesis__title">{thesis.title}</h3>
+            <p className="thesis__text">{thesis.description}</p>
+            <p className="thesis__org">{thesis.institution}</p>
+            <ul className="thesis__stack" aria-label="Thesis topics">
+              {thesis.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-        </article>
+        </aside>
 
-        {/* ---- Publications bibliography ---- */}
         <ol className="papers">
           {research.map((entry) => (
             <li className="paper" key={entry.index} data-reveal>
@@ -106,11 +58,8 @@ export default function Research() {
           ))}
         </ol>
 
-        {/* ---- Academic profile links ---- */}
         <ResearchProfiles />
       </div>
-
-      <CertificateModal open={open} onClose={() => setOpen(false)} />
     </section>
   )
 }

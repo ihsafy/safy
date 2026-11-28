@@ -1,10 +1,10 @@
 # Iqbal Hossain Safy — Portfolio
 
-Personal portfolio site for **Iqbal Hossain Safy** — Web Developer · Machine Learning · Computer Vision · App Testing.
+Personal portfolio site for **Iqbal Hossain Safy** — Software Engineer at Logic Software Limited · Web Developer · Machine Learning · Computer Vision · App Testing.
 
-Built with **React 19 + Vite**. Design direction: motorsport-engineering editorial — carbon-black and paper surfaces, one racing-red signal colour, condensed uppercase technical labels (Barlow Condensed), Fraunces for the display serif and Inter for body text. All motion is 2D (CSS/SVG transforms and opacity); there is no 3D, no WebGL, and no animation library.
+Built with **React 19 + Vite**. Design direction: restrained editorial — deep ink surfaces frame the page, warm paper surfaces carry long-form reading, one muted brick accent marks status and navigation, and two typefaces (Fraunces for display, Inter for text and labels) carry the hierarchy. Motion is limited to short opacity and color transitions; there is no 3D, no WebGL, and no animation library.
 
-The hero, the technology-icon strip, and the ICIDA 2025 certificate block were rebuilt in this revision; the previous blank-hero bug is fixed at the root (see "Reveal system" below).
+Content is centralised in `src/data/content.js`. The experience section lists the current Logic Software Limited role first, the preserved four-month software testing internship, and the East West University Science Club volunteer role.
 
 ## Run locally
 
@@ -24,10 +24,10 @@ src/
   App.jsx             # section composition
   hooks.js            # reveal (fail-safe), scroll-spy, Dhaka clock
   styles.css          # design system — tokens + all component styles
-  components/         # Header, Hero, About, Skills, Work, AiVision,
-                      # Research, ResearchProfiles, CertificateModal,
-                      # Experience, Contact, Footer, SecHead, SplitWords,
-                      # TechIcon
+  components/         # Header, Hero, About, Experience, Education, Skills,
+                      # Work, AiVision, Research, Achievements,
+                      # ResearchProfiles, CertificateModal, Contact, Footer,
+                      # SecHead, TechIcon
   data/content.js     # ALL site content in one place
 ```
 
@@ -46,9 +46,8 @@ the animation entirely.
 
 Logos come from [`simple-icons`](https://simpleicons.org) (CC0-1.0) as inline SVG.
 Only named imports are used so Vite tree-shakes them, and every slug is verified
-to exist in the installed version. Logos that Simple Icons does not ship for
-brand-policy reasons (Java, VS Code, the Microsoft Office apps) render as a
-plain row label with no substitute image.
+to exist in the installed version. Rows without a verified official mark render
+as plain labels rather than substitute images.
 
 ### Certificate image
 
@@ -89,8 +88,9 @@ for touch browsers:
 - The mobile menu is capped at `min(32rem, calc(100dvh - 4.25rem))` and scrolls,
   so it can never clip on short or landscape phones.
 - `overflow-wrap` guards on long strings keep URLs and titles from forcing a
-  horizontal scroll; `color-scheme: dark` makes native controls match the theme.
-- The web manifest uses the dark `#0b0e14` theme/background so the Android
+  horizontal scroll; `color-scheme: light` keeps native controls readable in the
+  paper sections.
+- The web manifest uses the dark `#11161f` theme/background so the Android
   status bar and splash screen match the site.
 
 ## Deploy (Vercel)

@@ -32,7 +32,7 @@ export default function Work() {
     <section className="band" id="work" aria-labelledby="work-title">
       <div className="shell">
         <SecHead
-          index="03"
+          index="05"
           label="Projects"
           id="work-title"
           title="Engineering work, described plainly."
@@ -68,7 +68,7 @@ export default function Work() {
                   </li>
                 ))}
               </ul>
-              <p style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem' }}>
+              <p className="proj-links">
                 {featured.live && <LiveLink href={featured.live} />}
                 {featured.repo && <RepoLink href={featured.repo} />}
               </p>
@@ -83,6 +83,7 @@ export default function Work() {
                 <h3 className="proj-row__title">
                   <span className="proj-row__idx">{project.index}</span>
                   {project.title}
+                  {project.kind && <span className="proj-row__kind">{project.kind}</span>}
                 </h3>
                 <div className="proj-row__detail">
                   <p className="proj-row__text">{project.description}</p>
@@ -93,6 +94,14 @@ export default function Work() {
                   </ul>
                 </div>
                 <div className="proj-row__links">
+                  {project.anchor && (
+                    <a className="xlink xlink--internal" href={project.anchor}>
+                      Research details
+                      <span className="xlink__arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  )}
                   {project.live && <LiveLink href={project.live} />}
                   {project.repo && <RepoLink href={project.repo} />}
                 </div>
