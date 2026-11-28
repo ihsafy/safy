@@ -184,7 +184,6 @@
   .btn-primary {
     background: var(--accent);
     color: var(--on-accent);
-    box-shadow: 0 8px 20px rgba(37, 64, 200, 0.18);
   }
 
   .btn-primary:hover {

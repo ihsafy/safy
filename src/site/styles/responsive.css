@@ -62,7 +62,7 @@
 
     .hero-photo,
     .hero-photo-frame::before {
-      border-radius: 22px;
+      border-radius: var(--radius-lg);
     }
 
     .hero-tag {

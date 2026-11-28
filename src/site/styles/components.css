@@ -540,7 +540,6 @@
     border: 1px solid var(--line);
     border-radius: var(--pill);
     background: var(--surface);
-    box-shadow: var(--shadow);
     font-size: 14px;
     font-weight: 600;
     opacity: 0;
