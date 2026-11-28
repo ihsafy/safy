@@ -2,9 +2,9 @@
 
 Personal portfolio site for **Iqbal Hossain Safy** — Software Engineer at Logic Software Limited · Web Developer · Machine Learning · Computer Vision.
 
-Built with **React 19 + Vite**. Design direction: Contemporary Swiss Grid × Modern Digital Editorial × Premium Technology Portfolio. The layout uses modular asymmetric grids, a white/light-neutral base, deep charcoal text, neutral secondary surfaces, and a cobalt accent. Two sans-serif typefaces carry the hierarchy: Space Grotesk for display and Inter for body text. Motion is limited to short opacity and colour transitions; there is no 3D, no WebGL, and no animation library.
+Built with **React 19 + Vite**. The design is intentionally minimal: one Inter family, warm white, near-black text, neutral hairlines, and a single blue accent for links and focus states. Layout uses a 12-column container, generous whitespace, plain typography, and no gradients, shadows, glass, badges, charts, or decorative effects.
 
-Content is centralised in `src/data/content.js`. The experience section lists exactly two roles: the current Logic Software Limited role and the East West University Science Club volunteer role.
+Content is centralised in `src/data/siteContent.js`. The experience section lists exactly two roles: the current Logic Software Limited role and the East West University Science Club volunteer role.
 
 ## Run locally
 
@@ -18,35 +18,29 @@ npm run preview   # serve the production build
 ## Structure
 
 ```
-index.html            # Vite entry + SEO metadata + JSON-LD
-public/assets/        # favicons, portrait, project screenshot, certificate
+index.html              # Vite entry + SEO metadata + JSON-LD
+public/assets/          # favicons, portrait, project screenshot, certificate
+scripts/
+  capture-shots.mjs     # Playwright screenshot + geometry audit
 src/
-  App.jsx             # section composition
-  hooks.js            # reveal (fail-safe), scroll-spy, Dhaka clock
-  styles.css          # design system — tokens + all component styles
-  components/         # Header, Hero, About, Experience, Education, Skills,
-                      # Work, AiVision, Research, Achievements,
-                      # ResearchProfiles, CertificateModal, Contact, Footer
-  data/content.js     # ALL site content in one place
+  main.jsx              # React entry
+  data/siteContent.js   # all site content in one place
+  site/AppShell.jsx     # section composition
+  site/components/      # Header, Hero, Work, About, Research, Experience,
+                        # Education, Skills, Contact, Footer
+  site/hooks/           # reveal (fail-safe), scroll-spy, scroll state
+  site/styles/          # tokens, base, layout, components, responsive
 ```
 
-Edit `src/data/content.js` to update projects, experience, skills, research, and contact details.
+Edit `src/data/siteContent.js` to update projects, experience, skills, research, and contact details.
 
-### Reveal system (why the hero can no longer go blank)
+### Reveal system
 
-Content is **visible by default**. JavaScript measures which elements are already on screen and only then adds `reveal-armed` to `<html>`, which is the sole switch that lets CSS hide below-the-fold elements for their entrance animation. If the script never runs, throws, or the observer never fires, everything stays visible; a 2.5 s timer also reveals anything still hidden. `prefers-reduced-motion` skips the animation entirely.
+Content is visible by default. JavaScript only arms the reveal animation for elements below the initial viewport, and a 2.5s failsafe reveals anything still hidden. `prefers-reduced-motion` skips the animation entirely.
 
-### Certificate image
+### Missing material
 
-The ICIDA 2025 certificate is stored as `.jpg` (not `.jfif`) so it is served with the correct `image/jpeg` content type. The original file is preserved outside the repository and was not modified. The lightbox opens from a real button, traps focus, closes on Escape or backdrop click, and restores focus on close.
-
-### Research profiles
-
-`ResearchProfiles` renders the two academic links (Google Scholar, ResearchGate) in the Research section. Both open in a new tab with `rel="noopener noreferrer"`. No citation counts, publication counts, or other metrics are displayed, because none were supplied.
-
-### Mobile portability
-
-The layout is responsive from 320px up. Standalone controls use 44px minimum touch targets, long strings use `overflow-wrap`, and the mobile menu closes on link selection or Escape. `color-scheme: light` keeps native controls readable.
+No CV file was supplied, so the site has no CV link. Project screenshots are only available for the Factory Traffic Management System; the thesis, RORA Luxe, Book Seekers, and EWU Food Hub are presented as text-only project rows. Thesis figures and publication links/DOIs were not supplied and are not invented.
 
 ## Deploy (Vercel)
 

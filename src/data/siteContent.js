@@ -100,7 +100,6 @@ export const thesis = {
       label: 'Method',
       value: 'Machine learning and computer vision techniques for detection in dental X-rays.',
     },
-    { label: 'Evaluation', value: 'Not supplied in the repository.' },
     { label: 'Tools', value: 'Machine Learning, Computer Vision, Medical Imaging.' },
   ],
   figure: null,
@@ -282,8 +281,6 @@ export const contact = {
   links: [
     { label: 'GitHub', href: 'https://github.com/ihsafy' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ihsafy' },
-    { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=QoSXWP4AAAAJ&hl=en' },
-    { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Iqbal-Safy' },
     { label: 'Phone', href: 'tel:+8801724612320' },
     { label: 'WhatsApp', href: 'https://wa.me/8801724612320' },
   ],
