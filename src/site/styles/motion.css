@@ -1,0 +1,117 @@
+@layer motion {
+  .nav-pill,
+  .hero__line,
+  .hero-socials,
+  .scroll-hint {
+    animation: intro-down 720ms var(--ease) both;
+  }
+
+  .hero-photo-frame {
+    animation: intro-in 900ms var(--ease) both;
+    animation-delay: 120ms;
+  }
+
+  .split-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.5em, 0);
+    animation: word-in 760ms var(--ease) forwards;
+    animation-delay: calc(140ms + var(--word-index, 0) * 38ms);
+  }
+
+  .hero-intro .split-word {
+    animation-delay: calc(360ms + var(--word-index, 0) * 18ms);
+  }
+
+  .aurora {
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+  }
+
+  .scroll-hint__dot {
+    animation: scroll-pulse 1.8s ease-in-out infinite;
+  }
+
+  .role-swap__text {
+    animation: role-in 320ms var(--ease) both;
+  }
+
+  @keyframes intro-down {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes intro-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes word-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(-4%, -2%, 0) scale(0.96);
+    }
+    to {
+      transform: translate3d(5%, 4%, 0) scale(1.06);
+    }
+  }
+
+  @keyframes scroll-pulse {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateY(6px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes role-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-pill,
+    .hero__line,
+    .hero-socials,
+    .scroll-hint,
+    .hero-photo-frame,
+    .split-word,
+    .role-swap__text {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .aurora,
+    .scroll-hint__dot {
+      animation: none;
+    }
+  }
+}

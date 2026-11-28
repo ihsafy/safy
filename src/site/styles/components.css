@@ -60,7 +60,7 @@
   }
 
   .project-card:hover {
-    transform: translate3d(var(--tilt-y, 0), var(--tilt-x, 0), 0);
+    transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
     box-shadow: var(--shadow);
   }
