@@ -1,46 +1,58 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { nav, profile } from '../data/content.js'
-import { useStuckHeader } from '../hooks.js'
+import { useScrollSpy, useStuckHeader } from '../hooks.js'
 
-export default function Header({ activeSection }) {
-  const [open, setOpen] = useState(false)
-  const menuId = useId()
-  const stuck = useStuckHeader()
+const sectionIds = nav.map((item) => item.id)
+
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
   const toggleRef = useRef(null)
+  const menuRef = useRef(null)
+  const activeId = useScrollSpy(sectionIds)
+  const stuck = useStuckHeader(24)
+
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
 
   useEffect(() => {
-    if (!open) return undefined
-    const onKey = (event) => {
-      if (event.key !== 'Escape') return
-      setOpen(false)
-      toggleRef.current?.focus()
+    document.body.classList.toggle('menu-open', menuOpen)
+    return () => document.body.classList.remove('menu-open')
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    menuRef.current?.querySelector('a')?.focus()
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+      }
     }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   return (
-    <header className={`site-header${stuck ? ' is-stuck' : ''}`}>
-      <div className="shell site-header__inner">
-        <a className="wordmark" href="#top">
-          <span className="wordmark__mark" aria-hidden="true">
+    <header className={`topbar${stuck ? ' is-stuck' : ''}`}>
+      <div className="shell topbar__inner">
+        <a className="brand" href="#top" aria-label={`${profile.name} — back to top`}>
+          <span className="brand__mark" aria-hidden="true">
             IS
           </span>
-          <span className="wordmark__name">{profile.name}</span>
+          <span className="brand__text">
+            <span className="brand__name">{profile.name}</span>
+            <span className="brand__role">Software Engineer</span>
+          </span>
         </a>
 
-        <nav className="site-nav" aria-label="Sections">
-          <ul className="site-nav__list">
-            {nav.map((item, i) => (
+        <nav className="topnav" aria-label="Primary navigation">
+          <ul>
+            {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={activeSection === item.id ? 'is-active' : undefined}
-                  aria-current={activeSection === item.id ? 'true' : undefined}
+                  className={activeId === item.id ? 'is-active' : undefined}
+                  aria-current={activeId === item.id ? 'true' : undefined}
                 >
-                  <span className="site-nav__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   {item.label}
                 </a>
               </li>
@@ -48,45 +60,51 @@ export default function Header({ activeSection }) {
           </ul>
         </nav>
 
+        <a className="topbar__contact" href="#contact">
+          Let&apos;s talk
+          <span aria-hidden="true">↗</span>
+        </a>
+
         <button
           type="button"
-          className="menu-toggle"
+          className="menu-button"
           ref={toggleRef}
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((value) => !value)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          <span className="menu-toggle__bars" aria-hidden="true">
+          <span className="menu-button__label">{menuOpen ? 'Close' : 'Menu'}</span>
+          <span className="menu-button__lines" aria-hidden="true">
             <span />
             <span />
           </span>
-          <span className="menu-toggle__label">{open ? 'Close' : 'Menu'}</span>
         </button>
       </div>
 
       <div
-        id={menuId}
-        className={`mobile-menu${open ? ' is-open' : ''}`}
-        aria-hidden={!open}
-        inert={!open}
+        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
+        id="mobile-menu"
+        ref={menuRef}
+        aria-hidden={!menuOpen}
       >
-        <nav aria-label="Sections">
-          <ul className="mobile-menu__list">
-            {nav.map((item, i) => (
+        <nav className="mobile-nav__inner" aria-label="Mobile navigation">
+          <ul>
+            {nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => setOpen(false)}
-                  aria-current={activeSection === item.id ? 'true' : undefined}
+                  tabIndex={menuOpen ? 0 : -1}
+                  className={activeId === item.id ? 'is-active' : undefined}
+                  onClick={closeMenu}
                 >
-                  <span className="mobile-menu__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   {item.label}
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
           </ul>
+          <p className="mobile-nav__foot">{profile.location}</p>
         </nav>
       </div>
     </header>

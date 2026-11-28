@@ -1,98 +1,76 @@
-import { profile } from '../data/content.js'
-import { useDhakaClock } from '../hooks.js'
+import { contact, profile } from '../data/content.js'
 
 export default function Hero() {
-  const time = useDhakaClock()
+  const organisation = profile.role.split(' at ')[1] || profile.role
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-name">
-      <div className="shell">
-        <div className="hero__top" data-reveal>
-          <p className="hero__status">{profile.location}</p>
-          <p className="hero__loc">
-            {time ? `${time} BST` : 'Software Engineer · Logic Software Limited'}
-          </p>
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="shell hero__shell">
+        <div className="hero__meta">
+          <span>Portfolio / 2026</span>
+          <span>{profile.location}</span>
         </div>
 
-        <div className="hero__grid">
-          <div data-reveal>
-            <h1 className="hero__name" id="hero-name">
-              Iqbal Hossain{' '}
-              <span className="hero__name-line is-accent">Safy</span>
-            </h1>
+        <div className="hero__head">
+          <p className="hero__kicker">Software Engineer · AI &amp; Computer Vision</p>
+          <h1 className="hero__title" id="hero-title">
+            <span>Iqbal Hossain</span>{' '}
+            <span>Safy</span>
+          </h1>
+        </div>
 
-            <p className="hero__position">
-              {profile.positioning.map((part, i) => (
-                <span key={part}>
-                  {i > 0 && <span className="dot" aria-hidden="true" />}
-                  <span>{part}</span>
-                </span>
-              ))}
-            </p>
-
-            <p className="hero__intro">{profile.intro}</p>
-
+        <div className="hero__body">
+          <div className="hero__intro">
+            <p className="hero__role">{profile.role}</p>
+            <p className="hero__lead">{profile.intro}</p>
             <div className="hero__actions">
-              <a className="btn btn--solid" href="#work">
-                <span className="btn__label">
-                  View Projects
-                  <span className="btn__arrow" aria-hidden="true">
-                    →
-                  </span>
-                </span>
+              <a className="btn btn--primary" href="#work">
+                View projects
+                <span aria-hidden="true">↗</span>
               </a>
-              <a className="btn btn--ghost" href="#contact">
-                <span className="btn__label">Contact Me</span>
+              <a className="btn btn--ghost" href={contact.methods[0]?.href || '#contact'}>
+                Email me
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
-          <div className="hero__aside" data-reveal>
-            <div className="identity-card">
-              <figure className="portrait">
-                <img
-                  src={profile.photo}
-                  alt={profile.photoAlt}
-                  width={profile.photoWidth}
-                  height={profile.photoHeight}
-                  fetchPriority="high"
-                />
-              </figure>
-              <div className="identity-card__meta">
-                <span className="identity-card__role">Current role</span>
-                <span className="identity-card__name">Software Engineer</span>
-                <span className="identity-card__org">Logic Software Limited</span>
-                <span className="identity-card__dates">{profile.currentRoleDates}</span>
-              </div>
-            </div>
+          <figure className="hero__portrait">
+            <img
+              src={profile.photo}
+              alt={profile.photoAlt}
+              width={profile.photoWidth}
+              height={profile.photoHeight}
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span className="hero__org">{organisation}</span>
+              <span className="hero__dates">{profile.currentRoleDates}</span>
+            </figcaption>
+          </figure>
 
-            <figure className="hero-figure">
-              <img
-                className="hero-figure__img"
-                src={profile.heroImage}
-                alt={profile.heroImageAlt}
-                width={profile.heroImageWidth}
-                height={profile.heroImageHeight}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+          <div className="hero__focus">
+            <p className="hero__focus-title">Working across</p>
+            <ul>
+              {profile.positioning.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <a className="hero__link" href="#research">
+              Research record
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 
-        <ul className="hero__strip" data-reveal>
+        <dl className="hero__strip">
           {profile.facts.map((fact) => (
-            <li key={fact.label}>
-              <span className="hero__strip-k">{fact.label}</span>
-              <span className="hero__strip-v">{fact.value}</span>
-            </li>
+            <div className="hero__fact" key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
           ))}
-        </ul>
-
-        <a className="hero__cue" href="#about">
-          <span className="hero__cue-line" aria-hidden="true" />
-          About me
-        </a>
+        </dl>
       </div>
     </section>
   )

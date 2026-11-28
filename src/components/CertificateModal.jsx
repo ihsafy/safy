@@ -1,69 +1,54 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { certificate } from '../data/content.js'
 
-/**
- * CertificateModal — an accessible lightbox for the ICIDA 2025 certificate.
- *
- * Behaviour:
- *   - Opens from a real button anywhere on the page (see Research.jsx).
- *   - Traps Tab inside the dialog, closes on Escape or backdrop click, and
- *     restores focus to the element that opened it.
- *   - Renders the certificate at its natural aspect ratio; never stretched.
- *   - The image is supplementary: every fact it conveys is already written out
- *     in text beside the preview.
- */
 export default function CertificateModal({ open, onClose }) {
   const frameRef = useRef(null)
   const closeRef = useRef(null)
 
-  // Focus the close button when opened; restore focus on close.
   useEffect(() => {
     if (!open) return undefined
-    // Capture the element that triggered the dialog so focus can return to it.
-    const previouslyFocused =
+    const previous =
       document.activeElement instanceof HTMLElement && document.activeElement !== document.body
         ? document.activeElement
         : document.querySelector('.award__zoom')
-    // Move focus into the dialog on the next frame.
     const raf = window.requestAnimationFrame(() => closeRef.current?.focus())
+
     return () => {
       window.cancelAnimationFrame(raf)
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
+      if (previous instanceof HTMLElement) previous.focus()
     }
   }, [open])
 
-  // Escape to close + lock body scroll while open.
   useEffect(() => {
     if (!open) return undefined
-    const onKey = (event) => {
+    const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault()
         onClose()
         return
       }
-      // Simple focus trap: keep Tab inside the dialog frame.
-      if (event.key === 'Tab' && frameRef.current) {
-        const focusables = frameRef.current.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        )
-        if (!focusables.length) return
-        const first = focusables[0]
-        const last = focusables[focusables.length - 1]
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault()
-          last.focus()
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault()
-          first.focus()
-        }
+      if (event.key !== 'Tab' || !frameRef.current) return
+      const focusables = frameRef.current.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      )
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
-    document.addEventListener('keydown', onKey)
-    const prevOverflow = document.body.style.overflow
+    document.addEventListener('keydown', onKeyDown)
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
     return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
     }
   }, [open, onClose])
 
@@ -85,6 +70,15 @@ export default function CertificateModal({ open, onClose }) {
       onClick={onBackdrop}
     >
       <div className="lightbox__frame" ref={frameRef}>
+        <div className="lightbox__bar">
+          <span>
+            {certificate.label} · {certificate.dates}
+          </span>
+          <button type="button" className="lightbox__close" onClick={onClose} ref={closeRef}>
+            Close
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
         <img
           className="lightbox__img"
           src={certificate.image}
@@ -92,20 +86,6 @@ export default function CertificateModal({ open, onClose }) {
           width="1080"
           height="883"
         />
-        <div className="lightbox__bar">
-          <span>
-            {certificate.label} · ICIDA 2025 · {certificate.dates}
-          </span>
-          <button
-            type="button"
-            className="lightbox__close"
-            onClick={onClose}
-            ref={closeRef}
-          >
-            Close
-            <span aria-hidden="true">✕</span>
-          </button>
-        </div>
       </div>
     </div>
   )

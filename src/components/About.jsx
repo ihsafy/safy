@@ -1,36 +1,38 @@
-import SecHead from './SecHead.jsx'
-import { about } from '../data/content.js'
+import { about, profile } from '../data/content.js'
 
 export default function About() {
-  return (
-    <section className="band" id="about" aria-labelledby="about-title">
-      <div className="shell">
-        <SecHead
-          index="01"
-          label="About"
-          id="about-title"
-          title="A careful engineer with a research streak."
-        />
+  const tiles = [
+    { label: 'Based in', value: profile.location },
+    { label: 'Degree', value: 'BSc CSE · East West University' },
+    { label: 'Languages', value: 'Bangla, English' },
+  ]
 
-        <div className="about__cols">
-          <div data-reveal>
-            <p className="about__lead">{about.lead}</p>
-            <div className="about__body">
-              <p>{about.body}</p>
-              <p>{about.testing}</p>
-              <p>{about.closing}</p>
-            </div>
+  return (
+    <section className="section about" id="about" aria-labelledby="about-title">
+      <div className="shell">
+        <div className="about__grid">
+          <div className="about__head" data-reveal>
+            <p className="eyebrow">Profile</p>
+            <h2 className="about__title" id="about-title">
+              Engineering with a research mind.
+            </h2>
           </div>
 
-          <dl className="facts" data-reveal data-delay="120">
-            {about.details.map((detail) => (
-              <div className="facts__row" key={detail.label}>
-                <dt className="facts__k">{detail.label}</dt>
-                <dd className="facts__v">{detail.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="about__body" data-reveal>
+            <p className="about__lead">{about.lead}</p>
+            <p className="about__text">{about.body}</p>
+            <p className="about__text">{about.closing}</p>
+          </div>
         </div>
+
+        <dl className="about__tiles" data-reveal>
+          {tiles.map((tile) => (
+            <div className="about__tile" key={tile.label}>
+              <dt>{tile.label}</dt>
+              <dd>{tile.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

@@ -10,21 +10,17 @@ import Research from './components/Research.jsx'
 import Achievements from './components/Achievements.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
-import { nav } from './data/content.js'
-import { useReveal, useScrollSpy } from './hooks.js'
-
-const SECTION_IDS = nav.map((item) => item.id)
+import { useReveal } from './hooks.js'
 
 export default function App() {
   useReveal()
-  const active = useScrollSpy(SECTION_IDS)
 
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header activeSection={active} />
+      <Header />
       <main id="main">
         <Hero />
         <About />

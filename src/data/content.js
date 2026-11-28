@@ -6,7 +6,7 @@ export const profile = {
   name: 'Iqbal Hossain Safy',
   positioning: ['Software Engineer', 'Web Developer', 'Machine Learning', 'Computer Vision'],
   intro:
-    'I build web applications and intelligent systems, with interests in machine learning and computer vision. I also test applications, evaluate functionality, identify issues, and contribute to better software quality.',
+    'I build web applications and intelligent systems, with interests in machine learning, computer vision, and interpretable AI.',
   role: 'Software Engineer at Logic Software Limited',
   currentRoleDates: 'May 2026 – Present',
   location: 'Dhaka, Bangladesh',
@@ -43,13 +43,11 @@ export const nav = [
 
 export const about = {
   lead:
-    "I'm a Computer Science graduate from East West University and currently work as a Software Engineer at Logic Software Limited. My background spans web development, machine learning, computer vision, and application testing.",
+    "I'm a Computer Science graduate from East West University and currently work as a Software Engineer at Logic Software Limited. My background spans web development, machine learning, and computer vision.",
   body:
     'Alongside engineering, I build web applications and keep an active research practice in machine learning, computer vision, and interpretable AI — spanning medical image analysis, agricultural applications, and large language models.',
-  testing:
-    'I have also worked as an App Tester at Taraa AI Technology, evaluating applications, identifying issues, and supporting software quality and user experience.',
   closing:
-    'The goal is simple: careful testing, thoughtful engineering, and emerging AI combined into tools that make a real difference — not demos that stay on a screen.',
+    'The goal is simple: thoughtful engineering and emerging AI combined into tools that make a real difference — not demos that stay on a screen.',
   details: [
     { label: 'Name', value: 'Iqbal Hossain Safy' },
     { label: 'Base', value: 'Dhaka, Bangladesh' },
@@ -376,13 +374,6 @@ export const experience = [
     text: 'I am currently working as a Software Engineer at Logic Software Limited.',
   },
   {
-    dates: 'May – Aug 2026',
-    meta: '4-month internship',
-    role: 'Software Testing Intern',
-    org: 'Global IT Solutions',
-    text: 'Completed a four-month internship focused on software testing, quality assurance, and evaluating application functionality. Developed practical experience in identifying issues, checking expected behavior, and supporting software quality.',
-  },
-  {
     dates: '2025 – 2026',
     role: 'Volunteer Coordinator',
     org: 'East West University Science Club',
@@ -402,7 +393,7 @@ export const education = [
 export const contact = {
   heading: 'Let’s build something meaningful.',
   deck:
-    'Open to software testing & QA opportunities, web development projects, and research collaborations in AI & Computer Vision.',
+    'Open to software engineering opportunities, web development projects, and research collaborations in AI & Computer Vision.',
   cta: 'Send an email',
   methods: [
     { label: 'Email', value: 'ihsafy2k21@gmail.com', href: 'mailto:ihsafy2k21@gmail.com' },

@@ -1,42 +1,31 @@
-import SecHead from './SecHead.jsx'
 import { experience } from '../data/content.js'
-
-export function Entry({ entry }) {
-  return (
-    <li className="tl" data-reveal>
-      <div className="tl__when">
-        <span className="tl__dates">{entry.dates}</span>
-        {entry.current && <span className="tl__badge">Currently working</span>}
-        {entry.meta && <span className="tl__meta">{entry.meta}</span>}
-      </div>
-      <div>
-        <h4 className="tl__role">{entry.role}</h4>
-        <p className="tl__org">{entry.org}</p>
-        {entry.text && <p className="tl__text">{entry.text}</p>}
-      </div>
-    </li>
-  )
-}
 
 export default function Experience() {
   return (
-    <section className="band" id="experience" aria-labelledby="experience-title">
+    <section className="section experience" id="experience" aria-labelledby="experience-title">
       <div className="shell">
-        <SecHead
-          index="02"
-          label="Experience"
-          id="experience-title"
-          title="Professional experience."
-          deck="Current role first, followed by previous experience. Dates are shown as recorded."
-        />
+        <div className="section-head" data-reveal>
+          <p className="eyebrow">Experience</p>
+          <h2 id="experience-title">Two roles, clearly stated.</h2>
+          <p>Current engineering work and student leadership — nothing beyond the record.</p>
+        </div>
 
-        <div className="experience__block">
-          <h3 className="tl__group-label">Employment</h3>
-          <ul className="timeline">
-            {experience.map((entry) => (
-              <Entry entry={entry} key={`${entry.role}-${entry.org}`} />
-            ))}
-          </ul>
+        <div className="experience__grid">
+          {experience.map((entry) => (
+            <article
+              className={`job${entry.status === 'Current' ? ' job--current' : ''}`}
+              key={`${entry.role}-${entry.org}`}
+              data-reveal
+            >
+              <div className="job__top">
+                <span className="job__status">{entry.status}</span>
+                <span className="job__dates">{entry.dates}</span>
+              </div>
+              <h3 className="job__title">{entry.role}</h3>
+              <p className="job__org">{entry.org}</p>
+              <p className="job__text">{entry.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
