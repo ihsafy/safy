@@ -135,17 +135,32 @@ for (const theme of themes) {
   }
 }
 
-const frameContext = await browser.newContext({ viewport: { width: 1440, height: 900 } })
-await frameContext.addInitScript(() => localStorage.setItem('safy-theme', 'light'))
-const framePage = await frameContext.newPage()
-await framePage.goto(url, { waitUntil: 'domcontentloaded' })
-await framePage.evaluate(() => document.fonts.ready)
-const maxScroll = await framePage.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
-for (let index = 0; index < 6; index += 1) {
-  const y = Math.round((maxScroll * index) / 5)
-  await framePage.evaluate((value) => window.scrollTo({ top: value, behavior: 'instant' }), y)
-  await framePage.waitForTimeout(420)
-  await framePage.screenshot({ path: path.join(outDir, 'frames', `${String(index + 1).padStart(2, '0')}.png`) })
+const frameProfiles = [
+  { name: 'desktop-light', width: 1440, height: 900, theme: 'light' },
+  { name: 'desktop-dark', width: 1440, height: 900, theme: 'dark' },
+  { name: 'mobile-light', width: 390, height: 844, theme: 'light' },
+  { name: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
+]
+
+for (const profile of frameProfiles) {
+  const frameDir = path.join(outDir, 'frames', profile.name)
+  fs.mkdirSync(frameDir, { recursive: true })
+  const frameContext = await browser.newContext({
+    viewport: { width: profile.width, height: profile.height },
+    isMobile: profile.width <= 768,
+  })
+  await frameContext.addInitScript((theme) => localStorage.setItem('safy-theme', theme), profile.theme)
+  const framePage = await frameContext.newPage()
+  await framePage.goto(url, { waitUntil: 'domcontentloaded' })
+  await framePage.evaluate(() => document.fonts.ready)
+  const maxScroll = await framePage.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+  for (let index = 0; index < 6; index += 1) {
+    const y = Math.round((maxScroll * index) / 5)
+    await framePage.evaluate((value) => window.scrollTo({ top: value, behavior: 'instant' }), y)
+    await framePage.waitForTimeout(420)
+    await framePage.screenshot({ path: path.join(frameDir, `${String(index + 1).padStart(2, '0')}.png`) })
+  }
+  console.log(JSON.stringify({ frames: profile.name, count: 6, dir: frameDir }))
+  await frameContext.close()
 }
-await frameContext.close()
 await browser.close()
