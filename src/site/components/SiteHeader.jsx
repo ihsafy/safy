@@ -18,7 +18,9 @@ export default function SiteHeader() {
 
   useEffect(() => {
     if (!menuOpen) return undefined
-    overlayRef.current?.querySelector('a')?.focus()
+    const focusFrame = requestAnimationFrame(() => {
+      overlayRef.current?.querySelector('a')?.focus()
+    })
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false)
@@ -39,7 +41,10 @@ export default function SiteHeader() {
       }
     }
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    return () => {
+      cancelAnimationFrame(focusFrame)
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [menuOpen])
 
   return (
