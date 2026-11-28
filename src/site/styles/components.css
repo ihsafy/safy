@@ -474,7 +474,9 @@
 
   .contact-email {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     max-width: 100%;
     font-size: var(--email);
     font-weight: 600;
@@ -576,6 +578,8 @@
   .footer-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
     min-height: 44px;
   }
 

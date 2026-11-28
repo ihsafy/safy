@@ -344,6 +344,7 @@
     bottom: var(--s5);
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: var(--s2);
     color: var(--text-2);
     font-size: 12px;
