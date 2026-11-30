@@ -4,16 +4,19 @@
     <meta charset="UTF-8" />
     <script>
       (() => {
+        const valid = ['midnight', 'deep-ocean', 'aurora-purple', 'graphite-green', 'cyber-blue', 'forest-night', 'swiss-light', 'warm-editorial', 'arctic-frost', 'paper-ink']
         try {
           const saved = localStorage.getItem('safy-theme')
-          const theme = saved === 'light' || saved === 'dark'
+          const theme = valid.includes(saved)
             ? saved
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
+            : saved === 'dark'
+              ? 'midnight'
+              : saved === 'light'
+                ? 'swiss-light'
+                : 'midnight'
           document.documentElement.dataset.theme = theme
         } catch {
-          document.documentElement.dataset.theme = 'light'
+          document.documentElement.dataset.theme = 'midnight'
         }
       })()
     </script>
@@ -34,7 +37,7 @@
       content="Portfolio of Iqbal Hossain Safy — Software Engineer at Logic Software Limited, web developer, and researcher in machine learning, computer vision, and interpretable AI. Projects, publications, and experience."
     />
     <meta name="author" content="Iqbal Hossain Safy" />
-    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="theme-color" content="#0B0B0F" />
     <link rel="canonical" href="https://ihsafy.vercel.app/" />
 
     <meta property="og:type" content="website" />

@@ -1,36 +1,36 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { FiArrowUpRight, FiSearch, FiX } from 'react-icons/fi'
-import { featuredAreas, skillCategories, skills } from '../../data/siteContent.js'
-import TechIcon from './TechIcon.jsx'
+import { skillCategories, skills } from '../../data/siteContent.js'
+import SkillCategoryCard from './SkillCategoryCard.jsx'
+import SkillCategoryDetail from './SkillCategoryDetail.jsx'
 
 const reducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function SkillGroups() {
   const sectionRef = useRef(null)
-  const transitionRef = useRef(0)
+  const cardRefs = useRef({})
+  const detailTitleRef = useRef(null)
+  const lastCategoryRef = useRef(null)
   const [inView, setInView] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('all')
-  const [renderedCategory, setRenderedCategory] = useState('all')
-  const [isExiting, setIsExiting] = useState(false)
-  const [query, setQuery] = useState('')
+  const [selectedId, setSelectedId] = useState(null)
 
-  const categoryById = useMemo(() => new Map(skillCategories.map((category) => [category.id, category])), [])
-  const normalizedQuery = query.trim().toLowerCase()
+  const categoryById = useMemo(
+    () => new Map(skillCategories.map((category) => [category.id, category])),
+    [],
+  )
 
-  const visibleSkills = useMemo(() => {
-    if (normalizedQuery) {
-      return skills.filter((skill) => skill.name.toLowerCase().includes(normalizedQuery))
-    }
-    if (renderedCategory === 'all') return skills
-    return skills.filter((skill) => skill.categories.includes(renderedCategory))
-  }, [normalizedQuery, renderedCategory])
+  const skillsByCategory = useMemo(() => {
+    const grouped = new Map(skillCategories.map((category) => [category.id, []]))
+    skills.forEach((skill) => {
+      skill.categories.forEach((id) => {
+        if (grouped.has(id)) grouped.get(id).push(skill)
+      })
+    })
+    return grouped
+  }, [])
 
-  const panelCategory = categoryById.get(renderedCategory)
-  const panelTitle = normalizedQuery ? 'Search results' : panelCategory.label
-  const panelDescription = normalizedQuery ? 'Matching skills across every category.' : panelCategory.description
-
-  const categoryLabel = (id) => categoryById.get(id)?.shortLabel ?? id
+  const selectedCategory = selectedId ? categoryById.get(selectedId) ?? null : null
+  const selectedSkills = selectedId ? skillsByCategory.get(selectedId) ?? [] : []
 
   useEffect(() => {
     const section = sectionRef.current
@@ -51,25 +51,24 @@ export default function SkillGroups() {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => () => window.clearTimeout(transitionRef.current), [])
-
-  const selectCategory = (id) => {
-    setQuery('')
-    setActiveCategory(id)
-    window.clearTimeout(transitionRef.current)
-
-    if (reducedMotion() || id === renderedCategory) {
-      setRenderedCategory(id)
-      setIsExiting(false)
+  useEffect(() => {
+    if (selectedId) {
+      detailTitleRef.current?.focus()
       return
     }
+    const previousId = lastCategoryRef.current
+    if (!previousId) return
+    cardRefs.current[previousId]?.focus()
+    lastCategoryRef.current = null
+  }, [selectedId])
 
-    setIsExiting(true)
-    transitionRef.current = window.setTimeout(() => {
-      setRenderedCategory(id)
-      setIsExiting(false)
-    }, 150)
+  const openCategory = (id) => {
+    if (selectedId === id) return
+    lastCategoryRef.current = id
+    setSelectedId(id)
   }
+
+  const showAllCategories = () => setSelectedId(null)
 
   return (
     <section
@@ -81,109 +80,37 @@ export default function SkillGroups() {
       <div className="container">
         <div className="skills-heading" data-reveal>
           <h2 className="section-title" id="skills-title">
-            Skills
+            Technical Skills
           </h2>
           <p className="skills-intro">
-            A structured map of the languages, tools, and workflows behind my engineering and research work.
+            Explore my technical capabilities across programming, AI, software development, and engineering tools.
           </p>
         </div>
 
-        <div className="featured-areas" aria-label="Featured technical areas" data-reveal data-stagger>
-          {featuredAreas.map((area, index) => (
-            <button
-              className="featured-area"
-              type="button"
-              key={area.id}
-              style={{ '--featured-index': index }}
-              onClick={() => selectCategory(area.category)}
-            >
-              <span className="featured-area__icon">
-                <TechIcon name={area.icon} size={19} />
-              </span>
-              <span className="featured-area__body">
-                <span className="featured-area__title">{area.title}</span>
-                <span className="featured-area__description">{area.description}</span>
-              </span>
-              <span className="featured-area__action">
-                Explore <FiArrowUpRight aria-hidden="true" size={14} />
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className="skills-explorer" data-reveal>
-          <div className="skills-toolbar">
-            <div className="category-tabs" aria-label="Skill categories">
-              {skillCategories.map((category) => (
-                <button
-                  className="category-tab"
-                  type="button"
+        <div className="skills-stage" key={selectedId ?? 'overview'}>
+          {selectedCategory ? (
+            <SkillCategoryDetail
+              category={selectedCategory}
+              skills={selectedSkills}
+              onBack={showAllCategories}
+              titleRef={detailTitleRef}
+            />
+          ) : (
+            <div className="skills-categories" aria-label="Skill categories">
+              {skillCategories.map((category, index) => (
+                <SkillCategoryCard
                   key={category.id}
-                  aria-pressed={activeCategory === category.id}
-                  onClick={() => selectCategory(category.id)}
-                >
-                  {category.shortLabel}
-                </button>
+                  category={category}
+                  count={skillsByCategory.get(category.id)?.length ?? 0}
+                  index={index}
+                  onSelect={openCategory}
+                  buttonRef={(node) => {
+                    cardRefs.current[category.id] = node
+                  }}
+                />
               ))}
             </div>
-
-            <label className="skill-search">
-              <FiSearch aria-hidden="true" size={17} />
-              <span className="sr-only">Search skills</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search skills"
-              />
-              {query && (
-                <button
-                  className="skill-search__clear"
-                  type="button"
-                  aria-label="Clear skill search"
-                  onClick={() => setQuery('')}
-                >
-                  <FiX aria-hidden="true" size={15} />
-                </button>
-              )}
-            </label>
-          </div>
-
-          <div className={`skills-panel${isExiting ? ' is-exiting' : ''}`} id="skills-panel" key={renderedCategory}>
-            <div className="skills-panel__head">
-              <div>
-                <h3>{panelTitle}</h3>
-                <p>{panelDescription}</p>
-              </div>
-              <span className="skills-count" aria-live="polite">
-                {visibleSkills.length} {visibleSkills.length === 1 ? 'skill' : 'skills'}
-              </span>
-            </div>
-
-            {visibleSkills.length > 0 ? (
-              <ul className="skill-tiles">
-                {visibleSkills.map((skill, index) => (
-                  <li className="skill-tile" key={skill.name} style={{ '--tile-index': Math.min(index, 10) }}>
-                    <span className="skill-tile__icon">
-                      <TechIcon name={skill.icon} />
-                    </span>
-                    <span className="skill-tile__body">
-                      <span className="skill-tile__name">{skill.name}</span>
-                      <span className="skill-tile__meta">{skill.categories.map(categoryLabel).join(' · ')}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="skills-empty">
-                <FiSearch aria-hidden="true" size={22} />
-                <p>No skills match “{query}”.</p>
-                <button type="button" onClick={() => setQuery('')}>
-                  Clear search
-                </button>
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </section>

@@ -1,8 +1,11 @@
 import { FiActivity, FiAperture, FiAlertCircle, FiAward, FiBarChart2, FiCheckCircle, FiCloud, FiCode, FiCpu, FiCrosshair, FiDatabase, FiEdit, FiEye, FiFileText, FiFilter, FiGlobe, FiGrid, FiHeart, FiImage, FiLayers, FiLink2, FiMessageSquare, FiMonitor, FiPackage, FiRepeat, FiServer, FiSettings, FiTarget } from 'react-icons/fi'
-import { SiC, SiCplusplus, SiCss, SiGit, SiGithub, SiGoogledocs, SiGooglesheets, SiGoogleslides, SiGooglecolab, SiHtml5, SiJavascript, SiJupyter, SiKaggle, SiLinux, SiMongodb, SiMysql, SiNodedotjs, SiOpenjdk, SiPhp, SiPostgresql, SiPython, SiReact, SiXampp } from 'react-icons/si'
+import { SiC, SiCplusplus, SiCss, SiGit, SiGithub, SiGoogledocs, SiGooglesheets, SiGoogleslides, SiGooglecolab, SiHtml5, SiJavascript, SiJupyter, SiKaggle, SiLinux, SiMongodb, SiMysql, SiNodedotjs, SiOpencv, SiOpenjdk, SiPhp, SiPostgresql, SiPython, SiReact, SiTensorflow, SiXampp } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 
 const icons = {
+  code: FiCode,
+  tensorflow: SiTensorflow,
+  opencv: SiOpencv,
   c: SiC,
   cplusplus: SiCplusplus,
   java: SiOpenjdk,

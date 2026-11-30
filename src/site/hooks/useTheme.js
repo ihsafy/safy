@@ -1,32 +1,48 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { defaultThemeId, findTheme, themes } from '../themes.js'
 
 const storageKey = 'safy-theme'
 
-function getInitialTheme() {
+function normalizeThemeId(value) {
+  if (findTheme(value)) return value
+  if (value === 'dark') return defaultThemeId
+  if (value === 'light') return 'swiss-light'
+  return defaultThemeId
+}
+
+function getInitialThemeId() {
   try {
     const saved = localStorage.getItem(storageKey)
-    if (saved === 'light' || saved === 'dark') return saved
+    if (saved) return normalizeThemeId(saved)
   } catch {
-    return document.documentElement.dataset.theme || 'light'
+    return normalizeThemeId(document.documentElement.dataset.theme)
   }
-  return document.documentElement.dataset.theme || 'light'
+  return normalizeThemeId(document.documentElement.dataset.theme)
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [themeId, setThemeId] = useState(getInitialThemeId)
+  const theme = findTheme(themeId) ?? themes[0]
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
+    document.documentElement.dataset.theme = themeId
+    document.documentElement.style.colorScheme = theme.mode
     try {
-      localStorage.setItem(storageKey, theme)
+      localStorage.setItem(storageKey, themeId)
     } catch {
-      return
+      return undefined
     }
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0F' : '#FAFAF8')
-  }, [theme])
+    if (meta) {
+      const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+      if (bg) meta.setAttribute('content', bg)
+    }
+    return undefined
+  }, [themeId, theme.mode])
 
-  const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+  const selectTheme = useCallback((id) => {
+    if (findTheme(id)) setThemeId(id)
+  }, [])
 
-  return { theme, toggleTheme }
+  return { themeId, theme, themes, selectTheme }
 }

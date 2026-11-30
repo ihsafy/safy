@@ -200,11 +200,9 @@ export default function WorkIndex() {
                   <div className="work-entry__meta">
                     <span className="work-entry__category">{primaryCategory}</span>
                     {project.featured && <span className="work-entry__featured-label">Featured</span>}
-                    <span className="work-entry__index">{String(index + 1).padStart(2, '0')}</span>
                   </div>
                   <h3 className="work-entry__title">{project.title}</h3>
                   <p className="work-entry__desc">{project.description}</p>
-                  {project.focus && <p className="work-entry__focus">{project.focus}</p>}
                   <ul className="work-entry__tech">
                     {project.tech.map((item) => (
                       <li key={item}>{item}</li>

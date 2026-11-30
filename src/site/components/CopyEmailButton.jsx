@@ -24,7 +24,7 @@ export default function CopyEmailButton({ email }) {
         {copied ? 'Copied' : 'Copy email'}
         <Icon name={copied ? 'check' : 'copy'} />
       </button>
-      <div className={`toast${copied ? ' is-visible' : ''}`} role="status" aria-live="polite">
+      <div className={`toast${copied ? ' is-visible' : ''}`} role={copied ? 'status' : undefined} aria-hidden={!copied}>
         <Icon name="check" />
         Copied ✓
       </div>

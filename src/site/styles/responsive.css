@@ -44,22 +44,12 @@
 
     .skip-link,
     .filter-btn,
-    .category-tab,
-    .skills-empty button,
+    .skills-back,
     .work-link,
     .contact-email,
     .copy-button,
     .contact-links .btn {
       min-height: 44px;
-    }
-
-    .skill-search {
-      min-height: 44px;
-    }
-
-    .skill-search__clear {
-      width: 32px;
-      height: 32px;
     }
   }
 
@@ -82,8 +72,8 @@
       border-left: 0;
     }
 
-    .featured-areas {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .skills-categories {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -100,6 +90,10 @@
     .hero__copy,
     .hero__visual {
       min-width: 0;
+    }
+
+    .hero__copy {
+      padding-bottom: 0;
     }
 
     .hero__visual {
@@ -158,14 +152,11 @@
       transform: none;
     }
 
-    .about-grid,
     .thesis-card,
     .contact-links {
       grid-template-columns: 1fr;
     }
 
-    .about-main,
-    .about-facts,
     .thesis-card__main,
     .thesis-grid {
       grid-column: 1;
@@ -181,15 +172,29 @@
     }
 
     .work-entry__preview {
-      max-width: 360px;
+      max-width: 100%;
     }
 
     .work-entry__title {
       font-size: 21px;
     }
 
-    .about-facts {
-      padding: var(--s4);
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s5);
+    }
+
+    .about-main {
+      max-width: 100%;
+    }
+
+    .about-facts dl {
+      grid-template-columns: 1fr;
+      gap: var(--s3);
+    }
+
+    .about-fact--wide {
+      grid-column: 1;
     }
 
     .thesis-grid {
@@ -271,27 +276,28 @@
       gap: var(--s3);
     }
 
-    .skills-toolbar {
-      align-items: stretch;
-      flex-direction: column;
+    .skills-stage {
+      padding-top: var(--s4);
     }
 
-    .category-tabs {
-      width: 100%;
+    .skills-categories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .skill-search {
-      width: 100%;
+    .skills-detail {
+      max-width: none;
     }
 
-    .skills-panel {
-      min-height: 260px;
+    .skills-detail__head {
+      flex-wrap: wrap;
     }
 
-    .skills-panel__head {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: var(--s1);
+    .skills-detail__copy {
+      flex: 1 1 200px;
+    }
+
+    .skills-count {
+      margin-left: 0;
     }
   }
 
@@ -321,20 +327,13 @@
     }
 
     .work-entry__preview {
-      max-width: 420px;
+      max-width: 100%;
     }
 
     .education-profile {
       padding: var(--s4);
     }
 
-    .skills-toolbar {
-      flex-wrap: wrap;
-    }
-
-    .category-tabs {
-      flex: 1 1 320px;
-    }
   }
 
   @media (max-width: 640px) {
@@ -353,11 +352,24 @@
       width: 100%;
     }
 
-    .featured-areas {
+    .theme-popover {
+      width: min(292px, calc(100vw - (var(--gutter) * 2)));
+      max-height: calc(100vh - var(--scroll-offset) - var(--s4));
+    }
+
+    .theme-option {
+      padding-inline: 6px;
+    }
+
+    .theme-option__name {
+      font-size: 11px;
+    }
+
+    .skills-categories {
       grid-template-columns: 1fr;
     }
 
-    .featured-area {
+    .skill-category-card {
       min-height: 0;
     }
   }
@@ -423,9 +435,9 @@
     .work-entry:hover .work-entry__preview img,
     .motion-row:hover,
     .motion-row:hover .motion-row__title,
-    .featured-area:hover,
-    .featured-area:hover .featured-area__icon,
-    .featured-area:hover .featured-area__action svg,
+    .skill-category-card:hover,
+    .skill-category-card:hover .skill-category-card__icon,
+    .skill-category-card:hover .skill-category-card__action svg,
     .skill-tile:hover,
     .skill-tile:hover .skill-tile__icon,
     .education-certificate:hover img,
